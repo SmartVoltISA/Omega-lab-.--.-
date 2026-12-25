@@ -24,16 +24,12 @@ def trial(seed, coupling, frequency, probe_amp=0.2,
     state = np.zeros((n, channels))
     output = np.zeros(steps)
     for t in range(steps):
-        drive = probe_amp * np.sin(2 * np.pi * frequency * t)
+        drive = np.zeros(channels)
+        drive[0] = probe_amp * np.sin(2 * np.pi * frequency * t)
         neighbor_state = adjacency @ state
-        state = np.tanh(0.65 * state +
-                        coupling * neighbor_state +
-                        gains[:, 0] * drive[:, None] if False else
-                        0.65 * state + coupling * neighbor_state)
-        # Apply probe to channel 0 only; other channels remain unforced.
-        state[:, 0] = np.tanh(
-            0.65 * (state[:, 0] - coupling * neighbor_state[:, 0]) +
-            coupling * neighbor_state[:, 0] + gains[:, 0] * drive
+        state = np.tanh(
+            0.65 * state + coupling * neighbor_state +
+            gains * drive[None, :]
         )
         output[t] = state[:, 0].mean()
     y = output[burn:]
