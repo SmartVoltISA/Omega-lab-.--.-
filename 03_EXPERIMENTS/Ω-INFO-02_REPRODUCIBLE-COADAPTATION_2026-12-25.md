@@ -3,7 +3,7 @@
 - Date: 2026-12-25
 - Status: **COMPUTATIONAL OBSERVATION — TOY MODEL ONLY**
 - Code: `03_EXPERIMENTS/omega_info_02.py`
-- Raw outputs: `03_EXPERIMENTS/omega_info_02_main_raw.csv`, `03_EXPERIMENTS/omega_info_02_adaptation_raw.csv`
+- Raw outputs: generated locally by running the script as `omega_info_02_main_raw.csv` and `omega_info_02_adaptation_raw.csv`; raw CSV files are not committed in this snapshot.
 - Repetitions: 30 independent seeds per condition
 - Random generator: NumPy `default_rng`
 - This model is an abstract network process, not a simulation of atoms, quantum fields, or real material spectra.
