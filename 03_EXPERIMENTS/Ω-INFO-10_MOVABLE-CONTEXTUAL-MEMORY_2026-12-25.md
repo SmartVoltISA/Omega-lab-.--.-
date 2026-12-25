@@ -68,6 +68,6 @@ It does NOT establish biological memory, emergent memory, AGI memory, or a gener
 
 ## Reproducibility
 - Script: omega_info_10.py
-- Seed-level data: omega_info_10_results.csv
+- Seed-level recovery-latency matrix: omega_info_10_seed_steps.csv
 - Aggregated table: omega_info_10_summary.csv
-- The script regenerates both CSVs using NumPy and pandas.
+- The script regenerates the full long-form results CSV and aggregate summary using NumPy and pandas; the committed seed-level matrix preserves the primary per-seed outcome.
