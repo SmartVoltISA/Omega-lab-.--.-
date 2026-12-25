@@ -1,0 +1,16 @@
+noise_sd,metric,method,mean_improvement,ci95_low,ci95_high,p_value,n
+0.25,MSE_reduction_vs_no_memory,state_only,1.538671,1.530484,1.546858,2.037363e-101,60
+0.25,MSE_reduction_vs_no_memory,trajectory_only,1.649357,1.639582,1.659131,1.169520e-98,60
+0.25,MSE_reduction_vs_no_memory,combined,1.711059,1.701035,1.721082,5.918998e-99,60
+0.25,MSE_reduction_vs_no_memory,shuffled_transition,0.473427,0.448131,0.498722,7.974261e-43,60
+0.25,MSE_reduction_vs_no_memory,oracle,1.886650,1.876638,1.896662,1.742430e-101,60
+0.60,MSE_reduction_vs_no_memory,state_only,1.270937,1.229332,1.312543,4.683975e-55,60
+0.60,MSE_reduction_vs_no_memory,trajectory_only,1.393987,1.368308,1.419666,1.181099e-69,60
+0.60,MSE_reduction_vs_no_memory,combined,1.262737,1.234207,1.291266,1.868550e-64,60
+0.60,MSE_reduction_vs_no_memory,shuffled_transition,-0.011836,-0.052663,0.028992,0.564064,60
+0.60,MSE_reduction_vs_no_memory,oracle,1.860352,1.836329,1.884374,1.001254e-78,60
+1.00,MSE_reduction_vs_no_memory,state_only,0.526990,0.484696,0.569284,5.043144e-33,60
+1.00,MSE_reduction_vs_no_memory,trajectory_only,0.480239,0.437154,0.523324,1.941368e-30,60
+1.00,MSE_reduction_vs_no_memory,combined,0.271482,0.235365,0.307599,7.501619e-22,60
+1.00,MSE_reduction_vs_no_memory,shuffled_transition,-0.171966,-0.214593,-0.129338,4.128771e-11,60
+1.00,MSE_reduction_vs_no_memory,oracle,1.762449,1.727631,1.797267,7.153364e-68,60
