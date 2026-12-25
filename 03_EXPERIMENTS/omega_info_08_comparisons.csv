@@ -1,0 +1,5 @@
+comparison,delta_overlap,ci_low,ci_high,p_overlap_paired_t,delta_R,p_R_paired_t
+historical_trace - local_activity,0.241028,0.213147,0.268909,4.502278e-17,0.076805,4.939264e-04
+historical_trace - shuffled_trace_control,0.252696,0.227961,0.277430,4.996596e-19,0.002560,8.933460e-01
+historical_trace - random_recovery,0.248762,0.220143,0.277381,3.894864e-17,-0.055962,1.728725e-04
+local_activity - random_recovery,0.007734,-0.006680,0.022147,2.814948e-01,-0.132767,4.952043e-08
