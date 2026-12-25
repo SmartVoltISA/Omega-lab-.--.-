@@ -1,0 +1,79 @@
+# Ω-INFO-10B — Context cue reliability and temporal decay
+Date: 2026-12-25
+Status: exploratory computational follow-up to Ω-INFO-10A.
+
+## Question
+How robust is context-indexed memory when context cues are imperfect and the system spends longer adapting to another environment?
+
+## Hypotheses
+- H1: With a reliable context cue, dynamic context memory will accelerate A reactivation after A→B→A.
+- H2: As cue errors rise, the benefit will shrink; at sufficiently poor cue reliability, wrong retrieval can be worse than no memory.
+- H3: Longer exposure to B will weaken the dormant A trace through time-dependent decay.
+- H0: Dynamic context memory does not outperform no-memory across cue reliabilities and B durations.
+- Negative control: shuffled context retrieval should cause interference.
+
+## Design
+- 24 nodes; 276 candidate undirected pairs; target graphs A and B each contain 48 edges.
+- B is generated to minimize overlap with A.
+- 60 seeds: 17000–17059.
+- Sequence: learn A, adapt to B, return to A.
+- B exposure durations: 40, 160, 640 update steps.
+- Context cue error probability: 0%, 10%, 25%, 50%.
+- A memory trace decays during B exposure as exp(−0.001 × B_duration).
+- Each phase uses the same learning rule and 4-step evaluation checkpoints; recovery criterion is edge overlap ≥0.70 for 3 consecutive checkpoints.
+- Common random numbers are used across methods within each seed/condition.
+- Methods: no_memory, static_global, dynamic_context, shuffled_context.
+- 2,880 condition/method/seed runs.
+
+The context cue is deliberately corrupted at a specified probability. It is not inferred by the system. Memory is still engineered and context-indexed; this experiment does not test emergent memory.
+
+## Primary results
+Mean steps to recover A (dynamic context memory vs no-memory):
+
+| B exposure | Cue error | Dynamic | No memory | Savings |
+|---:|---:|---:|---:|---:|
+| 40 | 0% | 4.00 | 8.47 | +4.47 |
+| 40 | 10% | 5.20 | 8.40 | +3.20 |
+| 40 | 25% | 6.93 | 8.33 | +1.40 |
+| 40 | 50% | 9.40 | 8.47 | −0.93 |
+| 160 | 0% | 4.00 | 8.40 | +4.40 |
+| 160 | 10% | 4.60 | 8.33 | +3.73 |
+| 160 | 25% | 7.13 | 8.27 | +1.13 |
+| 160 | 50% | 9.40 | 8.40 | −1.00 |
+| 640 | 0% | 4.00 | 8.27 | +4.27 |
+| 640 | 10% | 4.67 | 8.47 | +3.80 |
+| 640 | 25% | 5.80 | 8.33 | +2.53 |
+| 640 | 50% | 10.40 | 8.20 | −2.20 |
+
+Savings are no-memory steps minus dynamic-memory steps. Positive means dynamic memory is faster.
+
+Paired seed bootstrap 95% CIs for savings:
+- B=40: cue error 0% [+4.20,+4.80]; 10% [+2.20,+4.13]; 25% [+0.07,+2.67]; 50% [−2.40,+0.53].
+- B=160: cue error 0% [+4.13,+4.73]; 10% [+2.93,+4.40]; 25% [−0.27,+2.47]; 50% [−2.60,+0.60].
+- B=640: cue error 0% [+4.07,+4.53]; 10% [+3.00,+4.47]; 25% [+1.27,+3.60]; 50% [−3.87,−0.47].
+
+During B adaptation, dynamic-context memory remained close to no-memory (about 8.1–8.7 steps). Static-global and shuffled-context conditions generally required about 16 steps for B adaptation, showing interference from an undifferentiated or misassigned trace. Static-global memory can still help A return after short B exposure, but that comes with a B adaptation cost.
+
+## Interpretation
+1. Context quality is a functional part of memory. A useful trace retrieved under the wrong context can become harmful.
+2. With correct or mostly correct cues, context-indexed memory retains an A-specific advantage even after longer B exposure.
+3. At 50% cue error, dynamic memory loses its advantage and is slower than no-memory; for the longest B exposure this disadvantage is clear in the paired interval.
+4. The dormant trace is not simply preserved unchanged: its strength decays with B exposure, while a separate B trace is formed.
+
+This supports a more precise design principle: **memory must preserve traces, regulate their activation by context, and permit their gradual weakening; retrieval quality is as important as storage.**
+
+## Limitations
+- Context is a noisy external label, not inferred from the interaction stream.
+- The memory traces are engineered, not emergent.
+- A/B are synthetic graph targets; this is not a biological, physical, or AGI demonstration.
+- The final overlap saturates at 1.0, so recovery latency is the discriminating metric.
+- The exponential decay coefficient is fixed at 0.001; it has not been calibrated to any real system.
+
+## Next experiment
+Ω-INFO-10C should remove the external context label. The system should infer context from partial/noisy interaction observations, maintain competing context hypotheses, and choose which memory trace to activate. Required controls: no memory, fixed global memory, dynamic memory with inferred context, shuffled context inference, and oracle context as an upper bound. Measure context classification, false activation, recovery latency, B adaptation, and memory retention separately.
+
+## Reproducibility
+- Script: omega_info_10b.py
+- Summary: omega_info_10b_summary.csv
+- Per-seed primary outcomes: omega_info_10b_seed_contrasts.csv
+- Full long-form results are regenerated by the script as omega_info_10b_results.csv.
