@@ -89,6 +89,7 @@ def run_method(x,y,labels,blocks,method):
             if not centers:
                 centers.append(cue.copy()); memories.append(response.copy())
                 counts.append(1); selected=0
+                sample_assignments.append(selected)
             else:
                 distances=np.array([np.linalg.norm(cue-c) for c in centers])
                 nearest=int(np.argmin(distances))
