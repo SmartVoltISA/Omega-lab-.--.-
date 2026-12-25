@@ -104,11 +104,11 @@ def run_seed(seed):
             if method == "static_global":
                 global_memory = (1.0 - DECAY) * global_memory + DECAY * learned_trace
             elif method in ("dynamic_context", "shuffled_context"):
-                memory_a *= (1.0 - DECAY)
-                memory_b *= (1.0 - DECAY)
                 if context == "A":
+                    memory_b *= (1.0 - DECAY)  # inactive context trace decays
                     memory_a = (1.0 - DECAY) * memory_a + DECAY * learned_trace
                 else:
+                    memory_a *= (1.0 - DECAY)  # inactive context trace decays
                     memory_b = (1.0 - DECAY) * memory_b + DECAY * learned_trace
     return records
 
