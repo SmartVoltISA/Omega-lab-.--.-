@@ -1,0 +1,16 @@
+method,phase,mean_steps,sd_steps,mean_final_overlap,n
+dynamic_context,A1,8.133333,0.724081,1.0,60
+dynamic_context,A2,4.000000,0.000000,1.0,60
+dynamic_context,B,8.200000,0.879137,1.0,60
+no_memory,A1,8.133333,0.724081,1.0,60
+no_memory,A2,8.333333,1.114871,1.0,60
+no_memory,B,8.200000,0.879137,1.0,60
+oracle,A1,4.000000,0.000000,1.0,60
+oracle,A2,4.000000,0.000000,1.0,60
+oracle,B,4.000000,0.000000,1.0,60
+shuffled_context,A1,8.133333,0.724081,1.0,60
+shuffled_context,A2,16.200000,1.715335,1.0,60
+shuffled_context,B,16.266667,1.006195,1.0,60
+static_global,A1,8.133333,0.724081,1.0,60
+static_global,A2,8.133333,0.724081,1.0,60
+static_global,B,16.333333,1.114871,1.0,60
