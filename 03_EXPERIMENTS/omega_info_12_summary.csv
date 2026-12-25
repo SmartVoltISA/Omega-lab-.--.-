@@ -1,0 +1,10 @@
+noise_sd,mode,trajectory_feature,mean_ari,sd_ari,mean_cluster_count,sd_cluster_count,n
+0.25,cue_only,false,0.8207,0.0000,3.0000,0.0000,30
+0.25,cue_response,false,1.0000,0.0000,4.0000,0.0000,30
+0.25,cue_response,true,0.8808,0.0034,11.0667,0.2537,30
+0.60,cue_only,false,0.6469,0.1131,4.4000,0.9685,30
+0.60,cue_response,false,0.4731,0.0470,11.9333,1.5522,30
+0.60,cue_response,true,0.3504,0.0541,22.4667,2.2242,30
+1.00,cue_only,false,0.2568,0.0319,8.3667,0.9279,30
+1.00,cue_response,false,0.1740,0.0176,26.6000,2.2376,30
+1.00,cue_response,true,0.1024,0.0128,49.1667,4.5340,30
