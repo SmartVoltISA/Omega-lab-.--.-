@@ -1,0 +1,100 @@
+{
+  "experiment": "Ω-INFO-26",
+  "calibration_seed_bases": {
+    "range": [
+      26000,
+      26029
+    ],
+    "noise_offset": "int(noise*1000)*100"
+  },
+  "test_seed_bases": {
+    "range": [
+      26100,
+      26159
+    ],
+    "noise_offset": "int(noise*1000)*100"
+  },
+  "noise_levels": [
+    0.05,
+    0.15,
+    0.3
+  ],
+  "window_observations": 12,
+  "phases": [
+    [
+      "A",
+      10,
+      "stable"
+    ],
+    [
+      "A",
+      8,
+      "noise"
+    ],
+    [
+      "A",
+      8,
+      "stable"
+    ],
+    [
+      "B",
+      14,
+      "structural"
+    ],
+    [
+      "C",
+      14,
+      "structural"
+    ],
+    [
+      "D",
+      14,
+      "structural"
+    ],
+    [
+      "A",
+      14,
+      "stable"
+    ]
+  ],
+  "threshold_calibration": {
+    "detector": "q95 stable novelty",
+    "classifier": "midpoint between calibration noise and structural medians"
+  },
+  "controller": {
+    "fast_acquisition_windows": 3,
+    "structural_fast_target": 0.88,
+    "post_acquisition_fast_target": 0.28,
+    "stable_fast_target": 0.12,
+    "noise_fast_target": 0.18,
+    "uncertain_fast_target": 0.5
+  },
+  "learners": {
+    "fast": {
+      "eta": 0.3,
+      "decay": 0.08
+    },
+    "fast_handover": {
+      "eta": 0.1,
+      "decay": 0.07
+    },
+    "slow_structural": {
+      "eta": 0.045,
+      "decay": 0.003
+    },
+    "slow_stable": {
+      "eta": 0.055,
+      "decay": 0.002
+    },
+    "noise_buffer": {
+      "eta": 0.025,
+      "decay": 0.1
+    }
+  },
+  "limitations": [
+    "synthetic fixed schedule",
+    "only three noise levels",
+    "no context-indexed episodic memory",
+    "fast-only comparator is not fair on stable phases because fast learner is gated off"
+  ]
+}
