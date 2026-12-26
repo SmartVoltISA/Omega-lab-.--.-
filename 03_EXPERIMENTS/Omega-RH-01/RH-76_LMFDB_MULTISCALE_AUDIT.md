@@ -153,6 +153,22 @@ The first-to-last block SD increases from 0.404684 to 0.411251; GUE KS decreases
 
 Lag-1 autocorrelation is -0.34580664; lag 2 is -0.07500601; lag 3 is -0.03089818; by lag 9 it is -0.00063375. The strongest dependence is short-range nearest-neighbour anticorrelation, followed by much smaller correlations. This is consistent with level repulsion and is not, by itself, evidence of an Ω-specific memory mechanism.
 
+## Exploratory block-order permutation test
+
+To check whether the gradual block trend is stronger than would be expected from an arbitrary ordering of the same large contiguous blocks, a coarse block-order permutation pilot was run. It permutes whole blocks, not individual gaps, so each block's internal gap ordering and local dependence remain intact. It does not preserve possible dependence between the block summaries themselves; it is therefore a diagnostic null, not a final dependence-preserving inferential model.
+
+Four features were tested across equal-count partitions: mean spacing, spacing SD, GUE KS distance, and lag-1 autocorrelation. For each partition size, 100,000 random permutations of whole-block order were generated with fixed seeds. A max-statistic corrected across the four features was used within each partition size.
+
+| Equal-count blocks | SD trend | GUE-KS trend | Lag-1 ACF trend | Mean trend | Max-statistic corrected p |
+|---:|---:|---:|---:|---:|---:|
+| 10 | z=2.61 | z=2.53 | z=2.65 | z=0.22 | 0.00124 |
+| 20 | z=3.66 | z=3.45 | z=3.72 | z=0.13 | < 0.00001 |
+| 40 | z=5.13 | z=4.79 | z=5.22 | z=0.10 | < 0.00001 |
+
+The mean-spacing trend is negligible at all three resolutions. The SD, GUE-distance, and lag-1 autocorrelation trends are consistently ordered with height and become more detectable as the partition is refined. This supports the descriptive conclusion that the scale trend is not just a random permutation of the observed block summaries. It does not identify the cause: finite-height corrections, unfolding effects, and known zeta-zero correlations remain possible explanations. The permutation p-values are not proof of an Ω mechanism and are not corrected across the three exploratory partition resolutions.
+
+Conclusion: a gradual scale-dependent change is detectable under this coarse whole-block-order null; a single sharp horizon boundary is still not observed. A moving-block bootstrap or another null preserving longer-range dependence is required before confirmatory claims.
+
 ## Ω horizon test — operational candidate, not yet a derived Ω theorem
 
 To avoid fitting Ω language retrospectively to the data, the following is recorded only as a candidate operationalization:
