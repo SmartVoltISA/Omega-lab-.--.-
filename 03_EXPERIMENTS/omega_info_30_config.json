@@ -1,0 +1,41 @@
+{
+  "experiment": "Ω-INFO-30 Boundary-gated Fast/Slow interaction",
+  "date": "2026-12-26",
+  "seeds_per_noise": 60,
+  "seed_scheme": "30000 + int(noise*1000)*100 + replicate",
+  "noises": [
+    0.05,
+    0.15,
+    0.3
+  ],
+  "phases": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "A_return"
+  ],
+  "windows_per_phase": 24,
+  "batch_size": 16,
+  "consolidation_every": 4,
+  "fast_lr": 0.075,
+  "slow_lr": 0.035,
+  "slow_epochs_per_consolidation": 12,
+  "replay_cap_per_context": 240,
+  "replay_sample_per_context_max": 24,
+  "gate_global_gain_min": 0.001,
+  "gate_worst_context_regression_max": 0.008,
+  "methods": [
+    "fast_only",
+    "ungated_fusion",
+    "always_merge",
+    "boundary_gate"
+  ],
+  "limitations": [
+    "Synthetic contextual linear regression, not a brain model.",
+    "Context identity explicitly included in input.",
+    "Gate has independent validation examples for all contexts.",
+    "Gate accepted very few updates and therefore mostly preserved FAST.",
+    "No emotional contour included."
+  ]
+}
