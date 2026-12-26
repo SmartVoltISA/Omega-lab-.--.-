@@ -12,7 +12,7 @@ All five required shards were parsed using the documented LMFDB binary layout: a
 
 | File | Bytes | Blocks | Ordinates | Zero indices (0-based) | Height boundaries | MD5 |
 |---|---:|---:|---:|---|---|---|
-| zeros_14.dat | 58,800 | 1 | 4,520 | 0–4,519 | 14,000–5,000 | 56cfdb9e133098a294c145118fc33fa7 |
+| zeros_14.dat | 58,800 | 1 | 4,520 | 0–4,519 | 14–5,000 | 56cfdb9e133098a294c145118fc33fa7 |
 | zeros_5000.dat | 335,780 | 10 | 25,804 | 4,520–30,323 | 5,000–26,000 | 63b2dbc694ea2945cd21e25a61ca83e9 |
 | zeros_26000.dat | 4,264,205 | 100 | 327,769 | 30,324–358,092 | 26,000–236,000 | 7fc16c2ba5ba195e26bdd6fb189d0a36 |
 | zeros_236000.dat | 4,732,868 | 100 | 363,820 | 358,093–721,912 | 236,000–446,000 | ddfbc9694c23222e3407cb55c10f8477 |
