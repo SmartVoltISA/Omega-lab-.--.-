@@ -1,0 +1,5 @@
+noise,metric,comparator,delta_mean,ci_low,ci_high,p,n
+0.05,precision,fast,-0.046971,-0.060112,-0.033830,0.0000000000001,60
+0.05,precision,slow,0.408574,0.393231,0.423917,0.0000000000001,60
+0.05,precision,dual,-0.039561,-0.050811,-0.028311,0.0000000000001,60
+0.15,precision,fast,-0.111?,-0.?, -0.?,0,60
