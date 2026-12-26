@@ -575,3 +575,23 @@ INDEPENDENT OVERLAP: PASS (1,279,139 ordinates; max discrepancy < 4×10^-9)
 FULL RH-71 LMFDB REPLICATION: NOT YET RUN
 NEW Ω-SPECIFIC LAW: NOT ESTABLISHED
 RH PROOF: NOT CLAIMED
+
+
+## 2026-12-27 — RH-74: LMFDB initial-prefix acquisition gate and trailing-data audit
+
+The complete initial prefix requires four shards, not only zeros_236000.dat:
+
+- zeros_14.dat, [14, 5,000], MD5 56cfdb9e133098a294c145118fc33fa7
+- zeros_5000.dat, [5,000, 26,000], MD5 63b2dbc694ea2945cd21e25a61ca83e9
+- zeros_26000.dat, [26,000, 236,000], MD5 7fc16c2ba5ba195e26bdd6fb189d0a36
+- zeros_236000.dat, [236,000, 446,000], MD5 ddfbc9694c23222e3407cb55c10f8477
+
+Ranges are documented in the LMFDB data-format literature. The expected MD5 values were extracted from the user-supplied LMFDB md5.txt manifest.
+
+An HTTPS download attempt for zeros_236000.dat failed at DNS resolution in the current runtime. No initial-prefix shard ingestion is claimed; all four files must be uploaded from a client with access to the LMFDB endpoint.
+
+Additional integrity audit of the already uploaded zeros_2546000.dat: the file declares B=1001 blocks. Parsing those declared blocks consumes 57,571,366 of 57,630,106 bytes and yields 4,426,102 ordinates. The remaining 58,740 bytes begin with a repeated final-block header, but the payload differs and decodes beyond the declared t1 boundary. The trailing record is quarantined and excluded. This agrees with the official reader's warning about possible garbage at the end of at least one file.
+
+Artifact: 03_EXPERIMENTS/Omega-RH-01/RH-74_LMFDB_INITIAL_PREFIX_ACQUISITION_GATE.md
+
+Status: initial prefix acquisition BLOCKED by runtime DNS; zeros_2546000.dat declared blocks parsed; trailing bytes quarantined; full LMFDB RH-71 replication NOT RUN; RH proof NOT CLAIMED.
