@@ -42,8 +42,9 @@ def rayleigh(phases):
     return {"resultant_length": math.sqrt(c*c+s*s),
             "rayleigh_p_approx": max(0.0,min(1.0,p))}
 
-def analyze(g):
-    if len(g)!=EXPECTED: raise ValueError(f"Expected {EXPECTED}, got {len(g)}")
+def analyze(g, require_full=True):
+    if require_full and len(g)!=EXPECTED: raise ValueError(f"Expected {EXPECTED}, got {len(g)}")
+    if len(g)<3: raise ValueError("At least three ordinates are required")
     if any(not math.isfinite(x) or x<=0 for x in g): raise ValueError("Invalid ordinate")
     if any(g[i]>=g[i+1] for i in range(len(g)-1)): raise ValueError("Not strictly increasing")
     gaps=[g[i+1]-g[i] for i in range(len(g)-1)]
@@ -78,10 +79,11 @@ def main():
     ap.add_argument("--input",type=Path)
     ap.add_argument("--download",action="store_true")
     ap.add_argument("--output",type=Path,default=Path("odlyzko_zeros6_analysis.json"))
+    ap.add_argument("--allow-subset",action="store_true",help="Allow a smaller local test file")
     a=ap.parse_args(); path=a.input or Path("zeros6.gz")
     if a.download: urllib.request.urlretrieve(URL,path)
     if not path.exists(): raise SystemExit("Dataset missing. Use --download or --input.")
-    raw=path.read_bytes(); result=analyze(load_values(path))
+    raw=path.read_bytes(); result=analyze(load_values(path), require_full=not a.allow_subset)
     result.update({"source_url":URL,"file_sha256":hashlib.sha256(raw).hexdigest(),
                    "file_size_bytes":len(raw)})
     a.output.write_text(json.dumps(result,indent=2),encoding="utf-8")
