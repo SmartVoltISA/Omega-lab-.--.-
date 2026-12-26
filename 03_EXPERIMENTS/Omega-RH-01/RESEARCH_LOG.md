@@ -321,3 +321,44 @@ RH PROOF: NOT CLAIMED
 ### Next operation
 
 Test sensitivity to alternative unfolding methods; add dependence-aware null controls and an out-of-sample protocol before treating any phase structure as evidence for an Ω-specific mechanism.
+
+
+## 2026-12-27 — RH-68: unfolding sensitivity and phase-probe audit
+
+### Unfolding sensitivity
+
+Recomputed the full 2,001,051 adjacent gaps using two alternative smooth Riemann-von Mangoldt unfoldings based on
+`theta(T)=Im log Gamma(1/4+iT/2)-(T/2)log(pi)`:
+1. local density `theta'(T_mid)/pi`;
+2. integrated smooth counting increment `(theta(gamma_(n+1))-theta(gamma_n))/pi`.
+
+Compared with the leading-density unfolding from RH-67:
+- Mean spacings remained 0.99999996–0.99999997.
+- Population SD remained 0.40752312–0.40752313.
+- GUE Wigner KS distance remained 0.01252270284–0.01252270287.
+- Poisson KS distance remained 0.29197402027–0.29197402047.
+- The 20-block ranges remained effectively unchanged.
+
+Conclusion: the global descriptive GUE-vs-Poisson result is robust to these tested smooth unfolding alternatives. This does not establish robustness to every possible unfolding procedure.
+
+### Prime-phase audit
+
+Recomputed `gamma_n log(p) mod 2*pi` using every ordinate, rather than every 100th only, and checked strides 1 through 1,000. Resultant lengths remained broadly similar across strides. The 20 contiguous blocks showed a decreasing resultant from the first to the last block for all tested primes, indicating a finite-range/block trend that must be modelled before inference.
+
+No iid Rayleigh p-values are accepted as evidence. The phase result remains exploratory pending a preregistered trend-preserving null, multiple-testing correction, and held-out validation.
+
+### Artifact
+
+`03_EXPERIMENTS/Omega-RH-01/RH-68_UNFOLDING_SENSITIVITY_AND_PHASE_AUDIT.md`
+
+### Status
+
+UNFOLDING SENSITIVITY: PASS FOR GLOBAL DESCRIPTIVE CONCLUSION  
+BLOCK ROBUSTNESS: PASS FOR THE TESTED ALTERNATIVE  
+PHASE-PROBE INTERPRETATION: OPEN / NOT ESTABLISHED  
+Ω-SPECIFIC LAW: NOT ESTABLISHED  
+RH PROOF: NOT CLAIMED
+
+### Next operation
+
+Construct and preregister a smooth-trend-preserving null model for the prime-phase statistic before testing any prime-specific effect.
