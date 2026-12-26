@@ -13,7 +13,7 @@ Does the α=2 feedback rule produce a persistent statistical regime across diffe
 - Record every 200 successful operations: 101 observations per trajectory, 6,060 baseline records.
 - Perturbation: remove 10% of edges, then refill randomly with legal edges until M=96, respecting CAP=4.
 - Recovery observation: 5,000 additional successful rewires, sampled every 200 steps.
-- Recovery records: 360; total stored observations: 7,620.
+- Recovery records: 1,500 (25 checkpoints × 60 trajectories), plus 60 immediate post-perturbation records; total stored observations: 7,620 (6,060 baseline + 60 post-perturbation + 1,500 recovery).
 
 ### Regime definition fixed before analysis
 A sampled state counts as in the target regime only if all conditions hold:
