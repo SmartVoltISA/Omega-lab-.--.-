@@ -1,0 +1,330 @@
+{
+  "experiment": "RH-76",
+  "date": "2026-12-27",
+  "sources": {
+    "lmfdb_reader": "https://github.com/LMFDB/lmfdb/blob/main/lmfdb/zeros/zeta/platt_zeros.py",
+    "lmfdb_source": "https://www.lmfdb.org/zeros/zeta/Source",
+    "odlyzko": "https://www-users.cse.umn.edu/~odlyzko/zeta_tables/"
+  },
+  "files": [
+    {
+      "name": "zeros_14.dat",
+      "bytes": 58800,
+      "blocks": 1,
+      "ordinates": 4520,
+      "ordinal_range": [
+        1,
+        4520
+      ],
+      "md5": "56cfdb9e133098a294c145118fc33fa7",
+      "sha256": "7ea0220461f59c074d9fedb3b0bdf862f17da7835a81ff3e9f89079c9b83e972",
+      "manifest_match": true
+    },
+    {
+      "name": "zeros_5000.dat",
+      "bytes": 335780,
+      "blocks": 10,
+      "ordinates": 25804,
+      "ordinal_range": [
+        4521,
+        30324
+      ],
+      "md5": "63b2dbc694ea2945cd21e25a61ca83e9",
+      "sha256": "cdfdacd97b62dd462f46f6afd4ae648ff51b9a43a18090685291b4e70d01748a",
+      "manifest_match": true
+    },
+    {
+      "name": "zeros_26000.dat",
+      "bytes": 4264205,
+      "blocks": 100,
+      "ordinates": 327769,
+      "ordinal_range": [
+        30325,
+        358093
+      ],
+      "md5": "7fc16c2ba5ba195e26bdd6fb189d0a36",
+      "sha256": "9e9f708b4bf81cca0a6d155137b49a06c6bf6a0fea32e994afdc98d62086542e",
+      "manifest_match": true
+    },
+    {
+      "name": "zeros_236000.dat",
+      "bytes": 4732868,
+      "blocks": 100,
+      "ordinates": 363820,
+      "ordinal_range": [
+        358094,
+        721913
+      ],
+      "md5": "ddfbc9694c23222e3407cb55c10f8477",
+      "sha256": "de35991e7644495fdae2527493941c867301b8c56180007d8c77f110d77b10b7",
+      "manifest_match": true
+    },
+    {
+      "name": "zeros_446000.dat",
+      "bytes": 53396943,
+      "blocks": 1000,
+      "ordinates": 4104995,
+      "ordinal_range": [
+        721914,
+        4826908
+      ],
+      "md5": "9a9ae274153bf74c5000600e3d3c2934",
+      "sha256": "d6c322051c3ceaaecbb4ae3abde961df4c2baebbd2d6521b76d6daa4410a83ad",
+      "manifest_match": true
+    },
+    {
+      "name": "zeros_2546000.dat",
+      "bytes": 57630106,
+      "blocks": 1001,
+      "ordinates": 4426102,
+      "ordinal_range": [
+        4826909,
+        9253010
+      ],
+      "md5": "5642999b13dc52270064a055b1b6b15f",
+      "sha256": "45e496e93e1f2b47d587106299d5280dfcc0a356baae9c38a518427cab189fd3",
+      "manifest_match": true,
+      "trailing_bytes_quarantined": 58740,
+      "trailing_sha256": "98836ca0c43aaf151cf88ad50d8b0dd6e8b683944f951e3657f35d22804d7838",
+      "trailing_header_repeats_final_block": true,
+      "trailing_payload_duplicate": false
+    }
+  ],
+  "combined_lmfdb": {
+    "ordinates": 9253010,
+    "first_ordinal": 1,
+    "last_ordinal": 9253010,
+    "first_ordinate": 14.134725141734695,
+    "last_ordinate": 4645999.640834408,
+    "declared_blocks": 2212,
+    "strictly_increasing": true,
+    "consecutive_ordinals": true
+  },
+  "odlyzko_overlap": {
+    "count": 2001052,
+    "max_abs_difference": 3.026798367500305e-9,
+    "mean_abs_difference": 4.90661060232171e-10,
+    "median_abs_difference": 3.4924596548080444e-10,
+    "within_1e_9": 1727899,
+    "within_2e_9": 1924249,
+    "within_4e_9": 2001052
+  },
+  "landau_finite_T": [
+    {
+      "label": "1k",
+      "T": 999.7915715574129,
+      "mean_relative_error_percent": 6.315609123731818,
+      "mean_absolute_prime_power_remainder": 22.376270040347347,
+      "mean_non_prime_power_abs_sum": 47.95650971593123
+    },
+    {
+      "label": "10k",
+      "T": 9998.850397089675,
+      "mean_relative_error_percent": 0.8300054904546201,
+      "mean_absolute_prime_power_remainder": 24.793797078971245,
+      "mean_non_prime_power_abs_sum": 45.462913763535454
+    },
+    {
+      "label": "100k",
+      "T": 99999.70094858819,
+      "mean_relative_error_percent": 0.06092971938589965,
+      "mean_absolute_prime_power_remainder": 22.182172516525213,
+      "mean_non_prime_power_abs_sum": 47.87548743755732
+    },
+    {
+      "label": "250k",
+      "T": 249999.7764960769,
+      "mean_relative_error_percent": 0.024716944922612363,
+      "mean_absolute_prime_power_remainder": 23.729453885925853,
+      "mean_non_prime_power_abs_sum": 49.48948769411071
+    },
+    {
+      "label": "500k",
+      "T": 499999.67107366206,
+      "mean_relative_error_percent": 0.013769784853877526,
+      "mean_absolute_prime_power_remainder": 23.371717149481736,
+      "mean_non_prime_power_abs_sum": 48.55510625960372
+    },
+    {
+      "label": "750k",
+      "T": 749999.9949877971,
+      "mean_relative_error_percent": 0.009493888276354771,
+      "mean_absolute_prime_power_remainder": 22.39962051403928,
+      "mean_non_prime_power_abs_sum": 44.292641107200204
+    },
+    {
+      "label": "1m",
+      "T": 999999.7934171272,
+      "mean_relative_error_percent": 0.0064149399290730795,
+      "mean_absolute_prime_power_remainder": 19.943264345694217,
+      "mean_non_prime_power_abs_sum": 48.523361152479424
+    },
+    {
+      "label": "Odlyzko-end",
+      "T": 1132490.6587144108,
+      "mean_relative_error_percent": 0.00618917600292953,
+      "mean_absolute_prime_power_remainder": 26.435724354360946,
+      "mean_non_prime_power_abs_sum": 48.10609628750379
+    },
+    {
+      "label": "1.25m",
+      "T": 1249999.9316929402,
+      "mean_relative_error_percent": 0.0053799609894079475,
+      "mean_absolute_prime_power_remainder": 23.65981072965451,
+      "mean_non_prime_power_abs_sum": 51.91485768000608
+    },
+    {
+      "label": "1.5m",
+      "T": 1499999.8763150824,
+      "mean_relative_error_percent": 0.004868941132215174,
+      "mean_absolute_prime_power_remainder": 25.49345511231608,
+      "mean_non_prime_power_abs_sum": 44.80046724695258
+    },
+    {
+      "label": "2m",
+      "T": 1999999.8122253364,
+      "mean_relative_error_percent": 0.0035062942873298726,
+      "mean_absolute_prime_power_remainder": 23.084648820030882,
+      "mean_non_prime_power_abs_sum": 46.09839320062126
+    },
+    {
+      "label": "2.546m",
+      "T": 2545999.727392071,
+      "mean_relative_error_percent": 0.0030737482237596448,
+      "mean_absolute_prime_power_remainder": 23.448748222985444,
+      "mean_non_prime_power_abs_sum": 43.2051042707513
+    },
+    {
+      "label": "3m",
+      "T": 2999999.8125172826,
+      "mean_relative_error_percent": 0.002256616248949742,
+      "mean_absolute_prime_power_remainder": 24.5784486038859,
+      "mean_non_prime_power_abs_sum": 44.48880134645391
+    },
+    {
+      "label": "3.5m",
+      "T": 3499999.9150760667,
+      "mean_relative_error_percent": 0.0021468844885261457,
+      "mean_absolute_prime_power_remainder": 26.208394489515015,
+      "mean_non_prime_power_abs_sum": 47.943039089293094
+    },
+    {
+      "label": "4m",
+      "T": 3999999.513129625,
+      "mean_relative_error_percent": 0.0016769152274006035,
+      "mean_absolute_prime_power_remainder": 25.58848462050618,
+      "mean_non_prime_power_abs_sum": 51.612180733172764
+    },
+    {
+      "label": "LMFDB-end",
+      "T": 4645999.640834408,
+      "mean_relative_error_percent": 0.0017080145877115087,
+      "mean_absolute_prime_power_remainder": 26.27237984419754,
+      "mean_non_prime_power_abs_sum": 52.17898490055131
+    }
+  ],
+  "spacing_global": {
+    "leading_density": {
+      "mean": 0.9999999952145027,
+      "sd": 0.4098830279233308,
+      "median": 0.9674285156470355,
+      "ks_gue": 0.010220602218948022,
+      "ks_poisson": 0.28981990030761845,
+      "acf1": -0.34580664039571557
+    },
+    "local_theta_derivative": {
+      "mean": 0.9999999951645399,
+      "sd": 0.40988302791202974,
+      "ks_gue": 0.010220602218947744,
+      "ks_poisson": 0.28981990030761834,
+      "acf1": -0.3458066403820437
+    },
+    "integrated_theta": {
+      "mean": 0.9999999939326359,
+      "sd": 0.40988302748058153,
+      "ks_gue": 0.010220602703368914,
+      "ks_poisson": 0.28981990043287703,
+      "acf1": -0.34580663964441727
+    }
+  },
+  "spacing_segments": {
+    "first_2m": {
+      "gaps": 2001051,
+      "sd": 0.4075231272451499,
+      "ks_gue": 0.01252270271887107,
+      "ks_poisson": 0.2919740238256221,
+      "acf1": -0.3488926084212939
+    },
+    "2m_to_4.826m": {
+      "gaps": 2825855,
+      "sd": 0.4099293952153078,
+      "ks_gue": 0.010180208064017954,
+      "ks_poisson": 0.2898232188318291,
+      "acf1": -0.3457818842163932
+    },
+    "4.826m_to_9.253m": {
+      "gaps": 4426101,
+      "sd": 0.41091590746564116,
+      "ks_gue": 0.009278568297721806,
+      "ks_poisson": 0.2888632916150309,
+      "acf1": -0.3444500480186574
+    }
+  },
+  "block_trend_summary": {
+    "mean": {
+      "min": 0.9999984390601726,
+      "max": 1.0000020498624242,
+      "first": 0.9999999237092554,
+      "last": 0.999999804948505
+    },
+    "sd": {
+      "min": 0.4046836530484291,
+      "max": 0.411251266006371,
+      "first": 0.4046836530484291,
+      "last": 0.411251266006371,
+      "linear_correlation_with_block_index": 0.8378908494421418
+    },
+    "ks_gue": {
+      "min": 0.009044429766721207,
+      "max": 0.015682865067064677,
+      "first": 0.015682865067064677,
+      "last": 0.009372941867749313,
+      "linear_correlation_with_block_index": -0.790421378278081
+    },
+    "acf1": {
+      "min": -0.35237934467549803,
+      "max": -0.3439190790556582,
+      "first": -0.35237934467549803,
+      "last": -0.3439190790556582
+    }
+  },
+  "lag_autocorrelation_lags_1_to_20": [
+    -0.34580664039571557,
+    -0.07500600997140223,
+    -0.0308981782523589,
+    -0.020961850709582334,
+    -0.0157748917194326,
+    -0.012266182504235739,
+    -0.011167141087059034,
+    -0.00734430591369559,
+    -0.0006337518780978153,
+    -0.0006740274123843003,
+    -0.006654138801176679,
+    -0.006259755588204834,
+    0.0027813495163859802,
+    0.011922356169881064,
+    0.012148872987337153,
+    0.004906664465432732,
+    -0.00016509711909194934,
+    -0.004614097733811646,
+    -0.005129269049037858,
+    0.004654052689493953
+  ],
+  "interpretation_limits": [
+    "KS distances are descriptive effect sizes, not iid inferential p-values.",
+    "Landau ordinate sums assume rho=1/2+i*gamma and are RH-conditioned.",
+    "Agreement of ordinate lists does not exclude off-critical-line zeros.",
+    "The block trend is exploratory and is not a derived Ω-specific prediction.",
+    "Trailing 58,740 bytes in zeros_2546000.dat are quarantined and excluded."
+  ]
+}
