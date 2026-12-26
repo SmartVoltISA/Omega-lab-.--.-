@@ -78,3 +78,31 @@ PROTOCOL IS NOT EXECUTION.
 DATASET DISCOVERY IS NOT DATASET INGESTION.
 NUMERICAL FIT IS NOT A THEOREM.
 STATISTICAL SIGNATURE IS NOT AN Ω-SPECIFIC LAW.
+
+
+## 8. Follow-up acquisition attempt — 2026-12-27
+
+A second acquisition route was checked through PyPI:
+https://pypi.org/project/passagemath-database-odlyzko-zeta/10.8.16/
+
+The release page confirms that its 13.5 MB universal wheel contains the same zeros6 dataset and publishes the wheel SHA-256:
+`dbf3713b144c70fd51053a4e5b57b309cacf02aa51b95774017eeb72c3f11cfc`
+
+The original UMN gzip endpoint and the PyPI wheel endpoint were both attempted from the current execution container; both transfers failed at the environment/network layer. The web-accessible release metadata was readable, but the binary payload was not available to the computation runtime.
+
+Alternative acquisition on a machine with package-index access:
+
+1. `python -m pip download --no-deps passagemath-database-odlyzko-zeta==10.8.16`
+2. Inspect the wheel archive and extract its zeros6 data file.
+3. Verify the wheel SHA-256 against the value above.
+4. Pass the extracted data file to the analyzer after adapting its input parser if the wheel's stored format differs from the upstream text format.
+
+This is a verified alternative distribution channel, not a completed dataset ingestion.
+
+## 9. Current status after retry
+
+UMN binary transfer: BLOCKED  
+PyPI wheel transfer: BLOCKED  
+PyPI metadata and published checksum: VERIFIED  
+Full numerical analysis: NOT RUN  
+No numerical result is inferred from package metadata.
