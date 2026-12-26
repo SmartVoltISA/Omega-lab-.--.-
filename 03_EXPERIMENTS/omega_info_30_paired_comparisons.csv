@@ -1,0 +1,16 @@
+noise,method_a,method_b,n,delta_mse,ci_low,ci_high,p_value
+0.05,boundary_gate,fast_only,60,-0.000022,-0.000136,0.000092,0.7117809
+0.05,boundary_gate,always_merge,60,-0.108461,-0.114966,-0.101956,1.718477e-39
+0.05,boundary_gate,ungated_fusion,60,-0.571328,-0.582758,-0.559898,5.043825e-67
+0.05,always_merge,fast_only,60,0.108439,0.101930,0.114948,1.795402e-39
+0.05,ungated_fusion,fast_only,60,0.571306,0.559874,0.582739,5.111252e-67
+0.15,boundary_gate,fast_only,60,-0.000193,-0.000458,0.000072,1.589670e-01
+0.15,boundary_gate,always_merge,60,-0.120228,-0.127140,-0.113315,1.602837e-40
+0.15,boundary_gate,ungated_fusion,60,-0.586231,-0.596833,-0.575629,1.348524e-69
+0.15,always_merge,fast_only,60,0.120035,0.113089,0.126981,2.309790e-40
+0.15,ungated_fusion,fast_only,60,0.586038,0.575394,0.596682,1.736103e-69
+0.30,boundary_gate,fast_only,60,-0.000177,-0.000441,0.000087,1.936106e-01
+0.30,boundary_gate,always_merge,60,-0.115039,-0.121681,-0.108396,2.049314e-40
+0.30,boundary_gate,ungated_fusion,60,-0.578515,-0.587674,-0.569356,5.441603e-73
+0.30,always_merge,fast_only,60,0.114861,0.108173,0.121549,3.265797e-40
+0.30,ungated_fusion,fast_only,60,0.578338,0.569148,0.587527,6.754699e-73
