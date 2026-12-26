@@ -1,0 +1,20 @@
+{
+  "overlap_count": 2001052,
+  "overlap_max_abs_difference": 3.026798367500305e-9,
+  "overlap_mean_abs_difference": 4.90661060232171e-10,
+  "overlap_median_abs_difference": 3.4924596548080444e-10,
+  "overlap_within_1e-9": 1727899,
+  "overlap_within_2e-9": 1924249,
+  "overlap_within_4e-9": 2001052,
+  "rh71_lmfdb": [
+    {"T": 999.791571557, "mean_prime_power_relative_error": 0.06315609123700784, "mean_non_prime_power_abs_sum": 47.95650971593123},
+    {"T": 9998.85039709, "mean_prime_power_relative_error": 0.008300054904572179, "mean_non_prime_power_abs_sum": 45.462913763535454},
+    {"T": 99999.700948591, "mean_prime_power_relative_error": 0.0006092971938797386, "mean_non_prime_power_abs_sum": 47.87548743755732},
+    {"T": 249999.776496077, "mean_prime_power_relative_error": 0.0002471694492263585, "mean_non_prime_power_abs_sum": 49.48948769411071},
+    {"T": 499999.671073662, "mean_prime_power_relative_error": 0.000137697848538651, "mean_non_prime_power_abs_sum": 48.55510625960372},
+    {"T": 749999.994987797, "mean_prime_power_relative_error": 0.00009493888276341628, "mean_non_prime_power_abs_sum": 44.292641107200204},
+    {"T": 999999.793417127, "mean_prime_power_relative_error": 0.00006414939929059952, "mean_non_prime_power_abs_sum": 48.523361152479424},
+    {"T": 1132490.658714411, "mean_prime_power_relative_error": 0.00006189176003297882, "mean_non_prime_power_abs_sum": 48.10609628750379}
+  ],
+  "status": "Independent replication pass; not a proof of RH"
+}
