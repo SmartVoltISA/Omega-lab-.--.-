@@ -116,6 +116,38 @@ def spacing_stats(s):
       "ks_poisson":float(max(np.max(hi-fp),np.max(fp-lo))),
       "acf1":float(np.dot(x[:-1],x[1:])/np.dot(x,x))}
 
+
+def block_features(s, k):
+    rows=[]
+    for i in range(k):
+        lo=i*len(s)//k; hi=(i+1)*len(s)//k
+        st=spacing_stats(s[lo:hi])
+        rows.append([st["mean"],st["sd"],st["ks_gue"],st["acf1"]])
+    return np.asarray(rows,dtype=np.float64)
+
+def block_order_permutation_test(s, k, seed, B=100000):
+    # Permute whole contiguous blocks; each block's internal gap order is preserved.
+    # This does not preserve dependence between block-level summaries.
+    mat=block_features(s,k)
+    names=["mean","sd","ks_gue","acf1"]
+    x=np.arange(k,dtype=np.float64); xc=x-x.mean(); den=float(np.dot(xc,xc))
+    observed=(xc @ (mat-mat.mean(axis=0,keepdims=True)))/den
+    rng=np.random.default_rng(seed)
+    perm_slopes=np.empty((B,4),dtype=np.float64)
+    for start in range(0,B,1000):
+        m=min(1000,B-start)
+        perms=np.asarray([rng.permutation(k) for _ in range(m)])
+        pm=mat[perms]
+        perm_slopes[start:start+m]=np.einsum("k,mkf->mf",xc,pm-pm.mean(axis=1,keepdims=True))/den
+    scale=perm_slopes.std(axis=0,ddof=1)
+    z=np.abs(observed)/scale
+    max_null=np.max(np.abs(perm_slopes)/scale,axis=1)
+    pmax=(1+int(np.count_nonzero(max_null>=z.max())))/(B+1)
+    return {"blocks":k,"permutations":B,"seed":seed,
+      "observed_slopes":dict(zip(names,[float(v) for v in observed])),
+      "absolute_standardized_slopes":dict(zip(names,[float(v) for v in z])),
+      "maxT_corrected_p_within_resolution":float(pmax)}
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--data-dir",type=Path,required=True)
@@ -174,10 +206,11 @@ def main():
     blocks=[]
     for i in range(20):
         lo=i*len(s0)//20; hi=(i+1)*len(s0)//20
-        v=s0[lo:hi]; x=v-v.mean()
+        v=s0[lo:hi]; x=v-v.mean(); st=spacing_stats(v)
         blocks.append({"block":i+1,"height_start":float(gamma[lo]),
           "height_end":float(gamma[hi]),"count":len(v),"mean":float(v.mean()),
-          "sd":float(v.std()),"acf1":float(np.dot(x[:-1],x[1:])/np.dot(x,x))})
+          "sd":float(v.std()),"ks_gue":st["ks_gue"],"acf1":float(np.dot(x[:-1],x[1:])/np.dot(x,x))})
+    block_permutation={str(k):block_order_permutation_test(s0,k,20261227+k) for k in (10,20,40)}
     x=s0-s0.mean(); den=float(np.dot(x,x))
     acf=[float(np.dot(x[:-k],x[k:])/den) for k in range(1,21)]
     result={"experiment":"RH-76","files":fileinfo,
