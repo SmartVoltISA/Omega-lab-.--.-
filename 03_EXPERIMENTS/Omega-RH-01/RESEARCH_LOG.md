@@ -202,3 +202,41 @@ Move to the physical/logarithmic representation of the localized Weil form. Test
 `COMPACT RESOLVENT ≠ SIMPLE GROUND STATE`
 
 `S1 OPEN`
+
+
+## 2026-12-27 — RH-65: Odlyzko 2,001,052-zero extension
+
+### Objective
+Extend the small-sample numerical exploration to Andrew Odlyzko's published table of the first 2,001,052 non-trivial zero ordinates.
+
+### Source check
+The official Odlyzko table page identifies the first 2,001,052 zeros, with stated accuracy approximately 4e-9, in a 35 MB text file or 14 MB gzip file. SageMath package documentation independently confirms the dataset and accuracy.
+
+Official source: https://www-users.cse.umn.edu/~odlyzko/zeta_tables/
+Dataset: https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros6.gz
+
+### Execution integrity
+The direct dataset endpoint was identified, but transfer into the current execution container failed. The full 2,001,052-value computation was NOT run in this session. No two-million-zero statistics, checksum or numerical conclusions are claimed.
+
+### Artifact added
+tools/analyze_odlyzko.py
+
+The script checks the dataset count and ordering, unfolds adjacent gaps using the leading Riemann-von Mangoldt density, reports moments and quantiles, compares Poisson and GUE Wigner spacing models, measures 20-block stability and lag-1..20 autocorrelation, explores gamma_n log(p) phases, and records SHA-256.
+
+Detailed protocol and status: RH-65_ODLYZKO_2001052_PROTOCOL_AND_STATUS.md
+
+### Status
+DATASET IDENTIFIED: PASS
+TRANSFER IN THIS SESSION: FAIL / ENVIRONMENTAL
+FULL COMPUTATION: NOT RUN
+Ω-SPECIFIC LAW: NOT ESTABLISHED
+RH PROOF: NOT CLAIMED
+
+### Next action
+Execute the committed script in an environment with access to the official dataset. Preserve the archive and checksum, then inspect the generated JSON before promoting any result to the evidence ledger.
+
+### Integrity
+PROTOCOL ≠ EXECUTION
+DATASET DISCOVERY ≠ DATASET INGESTION
+NUMERICAL FIT ≠ THEOREM
+STATISTICAL SIGNATURE ≠ Ω-SPECIFIC LAW
