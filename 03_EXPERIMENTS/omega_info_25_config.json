@@ -1,0 +1,74 @@
+{
+  "experiment": "Ω-INFO-25",
+  "seeds": [
+    25100,
+    25159
+  ],
+  "noise_levels": [
+    0.05,
+    0.15,
+    0.3
+  ],
+  "window_observations": 12,
+  "phases": [
+    [
+      "A",
+      12,
+      "base"
+    ],
+    [
+      "A",
+      8,
+      "noise burst"
+    ],
+    [
+      "A",
+      10,
+      "base"
+    ],
+    [
+      "B",
+      18
+    ],
+    [
+      "C",
+      18
+    ],
+    [
+      "D",
+      18
+    ],
+    [
+      "A",
+      18
+    ]
+  ],
+  "detector": {
+    "mean_abs_deviation_threshold": 0.105
+  },
+  "classifier": {
+    "top18_deviation_share": 0.6,
+    "consecutive_window_cosine": 0.75
+  },
+  "allocator": {
+    "structural_fast_target": 0.88,
+    "noise_slow_target": 0.12,
+    "stable_fast_target": 0.18,
+    "uncertain_target": 0.5
+  },
+  "learners": {
+    "fast": {
+      "eta": 0.3,
+      "decay": 0.08
+    },
+    "slow": {
+      "eta": 0.035,
+      "decay": 0.003
+    }
+  },
+  "limitations": [
+    "thresholds hand-set; not independently calibrated",
+    "both learners update in parallel",
+    "synthetic evaluator-defined contexts"
+  ]
+}
