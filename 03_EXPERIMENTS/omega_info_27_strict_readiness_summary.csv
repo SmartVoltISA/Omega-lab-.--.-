@@ -1,0 +1,4 @@
+noise,stream_phase_cases,strict_handover_possible,strict_handover_rate,mean_max_consecutive_ready
+0.05,240,0,0.000000,0.016667
+0.15,240,1,0.004167,0.412500
+0.30,240,108,0.450000,2.525000
