@@ -494,3 +494,28 @@ NEW Ω-SPECIFIC LAW: NOT ESTABLISHED
 ### Next operation
 
 Obtain an independent zero-ordinate dataset/segment and repeat the preregistered n-range and cutoff analysis. Resolve the precise finite-T endpoint convention before making any sharper remainder statement.
+
+
+## 2026-12-27 — RH-72: independent LMFDB dataset source identified
+
+LMFDB provides a genuinely independent zeta-zero dataset computed by David Platt. Its source page reports the first 103,800,788,359 zeros, imaginary-part precision ±2.5×10^-31, and completeness verified using a rigorous version of Turing's method.
+
+Source: https://www.lmfdb.org/zeros/zeta/  
+Method/source metadata: https://www.lmfdb.org/zeros/zeta/Source  
+Bulk endpoint: https://beta.lmfdb.org/data/riemann-zeta-zeros/  
+Reader: https://github.com/LMFDB/lmfdb/blob/master/lmfdb/zeros/zeta/platt_zeros.py
+
+The reader documents an indexed compressed binary block format, not plain text. Source and method metadata were verified, but the raw bulk endpoint could not be accessed from the current runtime; no LMFDB binary data was ingested and no cross-dataset computation was run.
+
+Artifact:
+`03_EXPERIMENTS/Omega-RH-01/RH-72_LMFDB_INDEPENDENT_DATASET_INGESTION_GATE.md`
+
+Status:
+INDEPENDENT SOURCE IDENTIFIED: PASS  
+SOURCE METADATA: VERIFIED  
+RAW BINARY INGESTION: BLOCKED  
+CROSS-DATASET REPLICATION: NOT RUN  
+RH PROOF: NOT CLAIMED  
+NEW Ω-SPECIFIC LAW: NOT ESTABLISHED
+
+Next action: obtain the LMFDB index and binary blocks, use its reader, compare overlapping ordinates, then rerun the RH-71 protocol without changing the preregistered frequency range or cutoff design.
