@@ -362,3 +362,25 @@ RH PROOF: NOT CLAIMED
 ### Next operation
 
 Construct and preregister a smooth-trend-preserving null model for the prime-phase statistic before testing any prime-specific effect.
+
+
+## 2026-12-27 — RH-69: prime-phase block-permutation pilot
+
+A pilot surrogate test was run for the circular resultant of `gamma_n log(p) mod 2*pi` for p=2,3,5,7.
+
+Construction: partition the adjacent-gap sequence into consecutive blocks of 1,000, permute gaps within each block, preserve each block's exact gap multiset and total, reconstruct ordinates, and compute phase resultants. NumPy RNG seed 20261227; 40 replicates.
+
+Observed resultants (0.0441, 0.0571, 0.0648, 0.0662) exceeded all 40 surrogate values; surrogate maxima were below 0.00081. The plus-one empirical tail estimate is 1/41, only the resolution floor of this pilot.
+
+Critical limitation: this surrogate destroys within-block ordering and local correlations and is not a validated null for zeta zeros. The result demonstrates sensitivity to gap ordering under this specific stress test, not a prime-specific law or valid statistical significance. No p-value is accepted.
+
+Artifact:
+`03_EXPERIMENTS/Omega-RH-01/RH-69_PRIME_PHASE_BLOCK_PERMUTATION_PILOT.md`
+
+Status:
+PILOT EXECUTED  
+VALID PRIME-PHASE SIGNIFICANCE: NOT ESTABLISHED  
+Ω-SPECIFIC LAW: NOT ESTABLISHED  
+RH PROOF: NOT CLAIMED
+
+Next: design and preregister a smooth-trend- and dependence-preserving null before any confirmatory phase test.
