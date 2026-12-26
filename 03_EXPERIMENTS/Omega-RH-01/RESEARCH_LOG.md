@@ -384,3 +384,65 @@ VALID PRIME-PHASE SIGNIFICANCE: NOT ESTABLISHED
 RH PROOF: NOT CLAIMED
 
 Next: design and preregister a smooth-trend- and dependence-preserving null before any confirmatory phase test.
+
+
+## 2026-12-27 — RH-70: prime-power phase signature identified as Landau's formula
+
+### Question
+
+The phase probe `exp(i * gamma_n * log(x))` showed nonzero resultants at `x=p`. To distinguish a prime-specific arithmetic signal from a generic phase artifact, the calculation was extended to every integer n=2,...,100, using every one of the 2,001,052 supplied ordinates.
+
+### Numerical result
+
+For each n:
+`z(n) = mean_j exp(i * gamma_j * log(n))`.
+
+Among 99 integer frequencies:
+- 35 prime powers: mean resultant 0.04348137.
+- 64 integers that are not prime powers: mean resultant 0.0000030166.
+- Maximum resultant among non-prime-powers: 0.0000089921.
+- Prime-power means point almost exactly at angle pi.
+- Mean relative complex error against the normalized Landau main term: 0.00006237; maximum 0.00038715.
+- Complex RMSE across all 99 integers: 0.00000314814.
+
+The normalized prediction used was:
+`z(n) ≈ -Lambda(n)/(sqrt(n)*(log(T/(2*pi))-1))`,
+obtained from Landau's formula and the Riemann-von Mangoldt zero count, under the RH-conditioned substitution `rho=1/2+i*gamma`.
+
+The Riemann-von Mangoldt count approximation at the last ordinate is 2,001,051.37697, versus 2,001,052 supplied ordinates.
+
+### Mathematical identification
+
+This is a numerical recovery of the prime-power support and negative main-term phase predicted by Landau's classical formula:
+`sum_{0<gamma<=T} x^rho = -(T/(2*pi))*Lambda(x) + O(log T)`
+for fixed x>1.
+
+References:
+- S. M. Gonek, “A Formula of Landau and Mean Values of ζ(s)”: https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf
+- MathWorld, Landau's Formula: https://mathworld.wolfram.com/LandausFormula.html
+- 2026 restatement of Landau's theorem: https://arxiv.org/abs/2601.18025
+
+For ordinates alone, the normalized formula uses `rho=1/2+i*gamma`; therefore this is RH-conditioned. The supplied table is a list of critical-line ordinates and does not prove completeness of all zeros if RH is false. The numerical match is not a proof or an RH test.
+
+### Artifacts
+
+- `03_EXPERIMENTS/Omega-RH-01/RH-70_LANDAU_PRIME_POWER_PHASE_AUDIT.md`
+- `03_EXPERIMENTS/Omega-RH-01/tools/landau_phase_audit.py`
+
+The script requires NumPy and accepts the original gzip archive.
+
+### Reinterpretation of RH-69
+
+The block-permutation pilot remains a stress test only. It destroys within-block ordering and local correlations, so it is not a valid inferential null for prime-phase significance. No significance claim is carried forward from RH-69.
+
+### Status
+
+PRIME-POWER PHASE SIGNATURE: REPRODUCED  
+LANDau FORMULA CONSISTENCY: STRONG NUMERICAL MATCH  
+KNOWN MATHEMATICS IDENTIFIED: YES  
+NEW Ω-SPECIFIC LAW: NOT ESTABLISHED  
+RH PROOF: NOT CLAIMED
+
+### Next operation
+
+Check finite-T remainder terms and endpoint conventions, reproduce with an independent implementation/dataset, and determine whether Ω contributes any new representation or prediction beyond Landau's formula.
