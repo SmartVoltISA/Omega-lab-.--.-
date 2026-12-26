@@ -1,0 +1,4 @@
+noise,quality_precision,quality_recall,fast_precision,fast_recall,fixed_timer_precision,fixed_timer_recall,slow_precision,slow_recall,fixed_dual_precision,fixed_dual_recall
+0.05,0.9334,0.9675,0.9358,0.9701,0.6000,0.9643,0.5472,0.8780,0.7718,0.9608
+0.15,0.8493,0.9533,0.9080,0.9701,0.5411,0.9688,0.5026,0.9007,0.7043,0.9652
+0.30,0.4659,0.9683,0.5348,0.9751,0.3830,0.9749,0.3710,0.9526,0.4287,0.9732
