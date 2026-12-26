@@ -256,3 +256,68 @@ BINARY INGESTION: BLOCKED
 FULL COMPUTATION: NOT RUN
 
 No two-million-zero statistics are claimed. The next reproducible route is to download the wheel on a machine with package-index access, verify its SHA-256, inspect/extract the zeros6 member, and run the committed analyzer against the extracted data (adapting the parser if needed).
+
+
+## 2026-12-27 — RH-67: full Odlyzko 2,001,052-zero computation
+
+### Data received and validated
+
+The user supplied the official `zeros6.gz` archive. It decompressed successfully.
+
+- Compressed size: 14,369,780 bytes
+- Decompressed size: 36,018,936 bytes
+- SHA-256 of uploaded compressed file: `6acacb4707c429bf368f32823a8eef0e0737b6318d3e144c78975a4986d155da`
+- Parsed ordinates: 2,001,052
+- Adjacent gaps: 2,001,051
+- All ordinates finite, positive, and strictly increasing.
+
+### Full computation
+
+The analyzer logic in `tools/analyze_odlyzko.py` was retrieved and run locally against the uploaded dataset with full-count enforcement.
+
+Leading-density unfolding:
+`s_n = gap * log(midpoint/(2*pi))/(2*pi)`.
+
+Results:
+- Mean spacing: 0.9999999696
+- Population SD: 0.4075231273
+- Minimum: 0.0054467830
+- Maximum: 3.3034734266
+- Median: 0.9673908413
+- KS distance to GUE Wigner surmise: 0.0125227029
+- KS distance to Poisson: 0.2919740203
+- Lag-1 autocorrelation: -0.3488927828
+
+Twenty contiguous blocks:
+- Mean spacing range: 0.9999890040–1.0000091185
+- SD range: 0.4009560709–0.4094393701
+- GUE Wigner KS range: 0.0109435087–0.0192591854
+- Poisson KS range: 0.2898175912–0.2981896762
+
+The empirical spacing distribution is descriptively much closer to the GUE Wigner surmise than to Poisson, consistent with the established random-matrix picture. This is not a proof of RH and is not a new Ω law.
+
+### Exploratory phase probes
+
+Every 100th ordinate (20,011 points) was sampled for `gamma_n log(p) mod 2*pi`, p=2,3,5,7,11,13,17,19. Resultant lengths ranged from 0.04165 to 0.06995. The analyzer's naive Rayleigh approximations are not treated as inferential p-values: deterministic dependence, multiple testing, and lack of preregistered controls invalidate that interpretation. This remains exploratory only.
+
+### Artifacts
+
+Detailed results and limitations:
+`03_EXPERIMENTS/Omega-RH-01/RH-67_ODLYZKO_FULL_2001052_RESULTS.md`
+
+The existing analyzer remains:
+`03_EXPERIMENTS/Omega-RH-01/tools/analyze_odlyzko.py`
+
+### Status
+
+DATASET INGESTION: PASS  
+FULL COMPUTATION: PASS  
+GUE/POISSON DESCRIPTIVE COMPARISON: COMPUTED  
+BLOCK STABILITY: COMPUTED  
+PRIME-PHASE PROBES: EXPLORATORY ONLY  
+Ω-SPECIFIC NEW LAW: NOT ESTABLISHED  
+RH PROOF: NOT CLAIMED
+
+### Next operation
+
+Test sensitivity to alternative unfolding methods; add dependence-aware null controls and an out-of-sample protocol before treating any phase structure as evidence for an Ω-specific mechanism.
