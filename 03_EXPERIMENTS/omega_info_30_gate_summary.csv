@@ -1,0 +1,4 @@
+noise,decisions,accepted,acceptance_rate,mean_gain,mean_worst_regression
+0.05,1800,3,0.001667,0.520027,0.221241
+0.15,1800,9,0.005000,0.520418,0.225536
+0.30,1800,19,0.010556,0.521014,0.224490
