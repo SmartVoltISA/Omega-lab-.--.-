@@ -326,5 +326,50 @@
     "Agreement of ordinate lists does not exclude off-critical-line zeros.",
     "The block trend is exploratory and is not a derived Ω-specific prediction.",
     "Trailing 58,740 bytes in zeros_2546000.dat are quarantined and excluded."
-  ]
+  ],
+  "block_order_permutation_pilot": {
+    "null_model": "Random permutation of whole contiguous blocks; preserves within-block gap order/local dependence, but not dependence between block summaries.",
+    "permutations_per_resolution": 100000,
+    "feature_order": [
+      "mean",
+      "sd",
+      "ks_gue",
+      "acf1"
+    ],
+    "seeds": {
+      "10": 20261227,
+      "20": 20261228,
+      "40": 20261229
+    },
+    "resolutions": {
+      "10": {
+        "z_abs": {
+          "mean": 0.2241759622,
+          "sd": 2.6096924267,
+          "ks_gue": 2.5264983161,
+          "acf1": 2.6485776762
+        },
+        "maxT_corrected_p": 0.0012399876
+      },
+      "20": {
+        "z_abs": {
+          "mean": 0.1317273319,
+          "sd": 3.6569491554,
+          "ks_gue": 3.4473135419,
+          "acf1": 3.7205999669
+        },
+        "maxT_corrected_p": 0.0000099999
+      },
+      "40": {
+        "z_abs": {
+          "mean": 0.0964648824,
+          "sd": 5.1321773937,
+          "ks_gue": 4.7853157801,
+          "acf1": 5.2169646
+        },
+        "maxT_corrected_p": 0.0000099999
+      }
+    },
+    "interpretation": "Mean-spacing trend is negligible. SD, GUE-distance, and lag-1 ACF show ordered scale trends across 10, 20, and 40 block resolutions. This is exploratory, corrected across four features within each resolution, but not corrected across the three exploratory resolutions. It is not a confirmatory Ω test."
+  }
 }
