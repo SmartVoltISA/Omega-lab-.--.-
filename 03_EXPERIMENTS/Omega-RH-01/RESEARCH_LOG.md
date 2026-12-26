@@ -240,3 +240,19 @@ PROTOCOL ≠ EXECUTION
 DATASET DISCOVERY ≠ DATASET INGESTION
 NUMERICAL FIT ≠ THEOREM
 STATISTICAL SIGNATURE ≠ Ω-SPECIFIC LAW
+
+
+## 2026-12-27 — RH-66: second dataset acquisition route
+
+A PyPI distribution was verified as an alternative source: passagemath-database-odlyzko-zeta==10.8.16, universal wheel 13.5 MB, containing the same zeros6 dataset. Published wheel SHA-256:
+`dbf3713b144c70fd51053a4e5b57b309cacf02aa51b95774017eeb72c3f11cfc`.
+
+Both the original UMN gzip and the PyPI wheel binary downloads were attempted from the current execution environment and failed at the transfer layer. PyPI release metadata is accessible, but binary data is not available to this runtime.
+
+Status:
+PYPI MIRROR METADATA: VERIFIED
+PUBLISHED WHEEL CHECKSUM: RECORDED
+BINARY INGESTION: BLOCKED
+FULL COMPUTATION: NOT RUN
+
+No two-million-zero statistics are claimed. The next reproducible route is to download the wheel on a machine with package-index access, verify its SHA-256, inspect/extract the zeros6 member, and run the committed analyzer against the extracted data (adapting the parser if needed).
