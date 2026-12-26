@@ -49,3 +49,6 @@ Keep the boundary as a protective principle, not yet as a performance-enhancing 
 ## Artifact checksums
 - Raw CSV SHA-256: `86f6a391f71d9347de6cdb5ec2ed5a69acf4fefaf7196153f44d5a9a93c76ad3`
 - Gate decisions CSV SHA-256: `23dd9b5a90196eb8f54db5b35058aa6c3c299f8eab2aa92944fe23794c76b8d6`
+
+## GitHub/archive scope
+The script, configuration, report, aggregate summaries, phase summary, gate summary and paired comparisons are committed in this repository. The full 86,400-row raw CSV and 5,400-row gate-decision CSV are included in the accompanying local ZIP archive, but are not committed to GitHub in this pass.
