@@ -595,3 +595,26 @@ Additional integrity audit of the already uploaded zeros_2546000.dat: the file d
 Artifact: 03_EXPERIMENTS/Omega-RH-01/RH-74_LMFDB_INITIAL_PREFIX_ACQUISITION_GATE.md
 
 Status: initial prefix acquisition BLOCKED by runtime DNS; zeros_2546000.dat declared blocks parsed; trailing bytes quarantined; full LMFDB RH-71 replication NOT RUN; RH proof NOT CLAIMED.
+
+
+## 2026-12-27 — RH-75: full LMFDB prefix and independent RH-71 replication
+
+The four newly supplied initial shards were ingested and their MD5 hashes matched the supplied manifest. Together with zeros_446000.dat they form a continuous validated prefix of 4,826,908 ordinates (zero-based indices 0–4,826,907), with contiguous block height and index boundaries and strict monotonicity.
+
+Shard counts: zeros_14.dat 4,520; zeros_5000.dat 25,804; zeros_26000.dat 327,769; zeros_236000.dat 363,820; zeros_446000.dat 4,104,995.
+
+The first 2,001,052 LMFDB ordinates were compared ordinal-by-ordinal with all 2,001,052 Odlyzko zeros6.gz ordinates. Maximum absolute difference was 3.0267983675e-9; mean 4.9066106023e-10; median 3.4924596548e-10. All 2,001,052 comparisons were within Odlyzko's stated 4e-9 accuracy.
+
+The fixed RH-71 finite-T audit was rerun on LMFDB without changing n=2,...,100, the 35 prime-power / 64 non-prime-power split, the formula S_n(T)=sqrt(n) sum exp(i gamma log n), the Landau main term, or the eight actual cutoffs. LMFDB mean relative prime-power remainder at the eight cutoffs was respectively 0.063156091237, 0.008300054905, 0.000609297194, 0.000247169449, 0.000137697849, 0.000094938883, 0.000064149399, and 0.000061891760. These match the Odlyzko results to the precision expected from the tiny ordinate differences.
+
+At the final cutoff T=1,132,490.658714411, LMFDB mean prime-power relative remainder was 0.006189176%; median 0.00419518%; maximum 0.03865397%. Mean absolute prime-power remainder was 26.4357. Mean non-prime-power sum magnitude was 48.1061.
+
+Interpretation: independent data replication PASS. The full Odlyzko table and the fixed RH-71 numerical audit are reproduced on the independent LMFDB source. This is not a proof of RH: ordinate-only data cannot exclude off-critical-line zeros, and numerical consistency with Landau's formula is not a proof of its asymptotic bound.
+
+Artifacts:
+
+- 03_EXPERIMENTS/Omega-RH-01/RH-75_LMFDB_FULL_PREFIX_AND_RH71_REPLICATION.md
+- 03_EXPERIMENTS/Omega-RH-01/RH-75_LMFDB_RH71_REPLICATION.json
+- 03_EXPERIMENTS/Omega-RH-01/tools/rh75_lmfdb_replication.py
+
+Status: five-shard LMFDB prefix PASS; manifest checks 5/5 PASS; full 2,001,052 ordinate overlap PASS within 4e-9; fixed RH-71 replication PASS; Ω-specific new law NOT ESTABLISHED; RH proof NOT CLAIMED.
