@@ -1,0 +1,4 @@
+truth,stable,structural,transient_or_noise,uncertain
+noise,5,0,1429,6
+stable,5478,0,282,0
+structural,0,6921,540,99
