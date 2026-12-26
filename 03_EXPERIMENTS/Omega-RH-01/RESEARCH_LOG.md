@@ -657,3 +657,18 @@ A candidate horizon test was recorded: unfold with u_n=theta(gamma_n)/pi; monito
 - 03_EXPERIMENTS/Omega-RH-01/tools/rh76_multiscale_lmfdb_audit.py
 
 Status: six-shard ingestion PASS; manifest 6/6 PASS; continuous 9,253,010-ordinate prefix PASS; final-shard trailing bytes quarantined; full Odlyzko overlap PASS; RH-71 extended to T≈4.646m; multiscale diagnostics computed; sharp Ω horizon transition NOT OBSERVED at tested resolution; new Ω law NOT ESTABLISHED; RH proof NOT CLAIMED.
+
+
+### RH-76 supplementary audit — whole-block permutation pilot
+
+After the main RH-76 calculations, a coarse block-order permutation pilot tested the observed linear trends in four block features: mean spacing, SD, GUE KS distance, and lag-1 ACF. Whole contiguous blocks were permuted, preserving their internal gap order and local dependence; cross-block dependence is not preserved. 100,000 permutations were run at each of 10, 20, and 40 equal-count block resolutions.
+
+Max-statistic p-values corrected across the four features within each resolution:
+
+- 10 blocks: p=0.00123999; standardized trend magnitudes (mean, SD, GUE KS, ACF1) = 0.224, 2.610, 2.526, 2.649.
+- 20 blocks: p<1e-5; standardized trend magnitudes = 0.132, 3.657, 3.447, 3.721.
+- 40 blocks: p<1e-5; standardized trend magnitudes = 0.096, 5.132, 4.785, 5.217.
+
+The mean-spacing trend is negligible; SD, GUE distance, and lag-1 ACF show ordered trends across all three resolutions. This supports a gradual scale-dependent change under this coarse block-order null, but does not identify its cause. The p-values are not corrected across the three exploratory resolutions, and the test is not a final moving-block null or an Ω-specific confirmation.
+
+Conclusion remains: no sharp horizon boundary is observed at the tested resolutions; a gradual scale trend is detectable. Confirmatory work still requires an explicit Ω-derived directional prediction and a dependence-preserving moving-block null.
