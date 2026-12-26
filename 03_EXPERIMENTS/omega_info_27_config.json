@@ -1,0 +1,43 @@
+{
+  "experiment": "Ω-INFO-27",
+  "calibration_seeds": "27000–27039",
+  "test_seeds": "27100–27159",
+  "noise_levels": [
+    0.05,
+    0.15,
+    0.3
+  ],
+  "nodes": 12,
+  "potential_edges": 66,
+  "windows_per_context": 30,
+  "sequence": [
+    "B",
+    "C",
+    "D",
+    "A"
+  ],
+  "warmup": {
+    "context": "A",
+    "windows": 20
+  },
+  "fast": {
+    "eta": 0.35,
+    "decay": 0.08
+  },
+  "slow": {
+    "eta": 0.055,
+    "decay": 0.002
+  },
+  "quality_gate": {
+    "slow_residual_threshold": "independent stationary calibration q95",
+    "handover_consecutive_windows": 3,
+    "reopen": "fast_error + 0.005 < slow_error and slow_error > 1.25*q95 for 2 consecutive windows"
+  },
+  "fixed_timer": "fast for first 4 windows, slow thereafter",
+  "limitations": [
+    "synthetic contexts",
+    "single schedule family",
+    "both learners update continuously",
+    "no emergent topology learning"
+  ]
+}
