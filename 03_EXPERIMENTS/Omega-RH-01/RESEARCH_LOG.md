@@ -519,3 +519,59 @@ RH PROOF: NOT CLAIMED
 NEW Ω-SPECIFIC LAW: NOT ESTABLISHED
 
 Next action: obtain the LMFDB index and binary blocks, use its reader, compare overlapping ordinates, then rerun the RH-71 protocol without changing the preregistered frequency range or cutoff design.
+
+
+## 2026-12-27 — RH-73: independent LMFDB / Odlyzko overlap validation
+
+### LMFDB shard ingested
+
+The user supplied zeros_446000.dat. Its MD5 matched the exact entry in the previously supplied LMFDB md5.txt manifest.
+
+- Size: 53,396,943 bytes
+- MD5: 9a9ae274153bf74c5000600e3d3c2934 (manifest PASS)
+- SHA-256: d6c322051c3ceaaecbb4ae3abde961df4c2baebbd2d6521b76d6daa4410a83ad
+- Blocks: 1,000
+- Decoded ordinates: 4,104,995
+- Zero-index range: 721,914–4,826,908
+- Height range: 446,000–2,546,000 (block boundaries)
+
+The binary parser followed the public LMFDB platt_zeros.py format: 64-bit block count, 32-byte ddQQ block headers, and cumulative 104-bit integer values stored in 13-byte entries with scale 2^-101.
+
+All blocks decoded exactly to EOF. Height and zero-index boundaries were contiguous; all ordinates were finite, strictly increasing, and indexed consecutively.
+
+### Independent overlap with Odlyzko
+
+Compared by absolute zero index, not nearest-neighbor matching:
+
+- Common indices: 721,914–2,001,052
+- Compared ordinates: 1,279,139
+- Maximum absolute difference: 3.0267983675×10^-9
+- Mean absolute difference: 4.9131192194×10^-10
+- Median absolute difference: 3.4924596548×10^-10
+- All 1,279,139 comparisons were within 4×10^-9.
+
+Odlyzko's official table page states accuracy within 4×10^-9 for the first 2,001,052 zeros. The observed maximum discrepancy is inside that stated accuracy. LMFDB's source page states absolute precision ±2^-102 and completeness checked by a rigorous version of Turing's method.
+
+### Interpretation
+
+INDEPENDENT DATA OVERLAP: PASS.
+
+This is an independent replication of 1,279,139 indexed ordinates within the published accuracy of the Odlyzko table. It does not prove RH: ordinate agreement between two critical-line datasets cannot rule out off-line zeros.
+
+### Artifact
+
+03_EXPERIMENTS/Omega-RH-01/RH-73_LMFDB_ODLYZKO_INDEPENDENT_OVERLAP.md
+
+### Next operation
+
+Acquire and validate the initial LMFDB shards below t=446,000, checking each block header before concatenation, then rerun the fixed RH-71 finite-T Landau audit on the independent LMFDB prefix.
+
+### Status
+
+LMFDB SHARD INGESTION: PASS
+MANIFEST CHECKSUM: PASS
+BINARY DECODING / CONTINUITY: PASS
+INDEPENDENT OVERLAP: PASS (1,279,139 ordinates; max discrepancy < 4×10^-9)
+FULL RH-71 LMFDB REPLICATION: NOT YET RUN
+NEW Ω-SPECIFIC LAW: NOT ESTABLISHED
+RH PROOF: NOT CLAIMED
