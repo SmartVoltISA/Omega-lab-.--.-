@@ -618,3 +618,42 @@ Artifacts:
 - 03_EXPERIMENTS/Omega-RH-01/tools/rh75_lmfdb_replication.py
 
 Status: five-shard LMFDB prefix PASS; manifest checks 5/5 PASS; full 2,001,052 ordinate overlap PASS within 4e-9; fixed RH-71 replication PASS; Ω-specific new law NOT ESTABLISHED; RH proof NOT CLAIMED.
+
+
+## 2026-12-27 — RH-76: LMFDB extended-range replication and multiscale audit
+
+### Extended LMFDB ingestion
+
+Six LMFDB shards were checked against the supplied md5.txt manifest; all six MD5 checks passed. The declared blocks decode to 9,253,010 consecutive, finite, strictly increasing ordinates, ordinal 1 through 9,253,010, spanning the first ordinate 14.134725141734695 through 4,645,999.640834408. Total declared blocks: 2,212.
+
+The final shard zeros_2546000.dat declares 1,001 blocks and contains 58,740 bytes after those declared blocks. The trailing bytes start with a header matching the last declared block but are not byte-identical to that block. They were quarantined and excluded. This handling follows the official reader's warning that at least one file may contain garbage after its declared blocks.
+
+### Full independent overlap
+
+All 2,001,052 Odlyzko zeros were compared ordinal-by-ordinal with LMFDB. Maximum absolute difference 3.0267983675e-9; mean 4.9066106023e-10; median 3.4924596548e-10. All 2,001,052 comparisons are within Odlyzko's stated 4e-9 accuracy.
+
+### RH-71 finite-T Landau extension
+
+The fixed n=2,...,100 protocol (35 prime powers, 64 non-prime-powers) was run on LMFDB through T≈4,645,999.641 using the same original eight cutoffs plus eight extension cutoffs. At the final ordinate, mean prime-power relative remainder is 0.0017080146%; median 0.0011155220%; maximum 0.0109593697%; mean absolute prime-power remainder 26.27238; mean non-prime-power sum magnitude 52.17898. The mean relative remainder is not strictly monotone: it rises slightly from 0.00167692% at T≈4m to 0.00170801% at the final endpoint.
+
+The first eight cutoffs reproduce RH-75. The ordinate-only Landau sum assumes rho=1/2+i*gamma and is RH-conditioned; it cannot detect off-line zeros and does not prove an asymptotic remainder bound.
+
+### Multiscale unfolded-gap audit
+
+Across 9,253,009 unfolded gaps, leading-density mean spacing is 0.9999999952, population SD 0.4098830279, GUE Wigner KS distance 0.0102206022, Poisson KS distance 0.2898199003, and lag-1 autocorrelation -0.3458066404. Local theta-derivative and integrated-theta unfoldings give practically identical global results.
+
+Across three consecutive data segments, GUE KS distances decrease 0.01252270 → 0.01018021 → 0.00927857; SD increases 0.40752313 → 0.40992940 → 0.41091591. Across 20 equal-count blocks, mean spacing remains within 0.9999984391–1.0000020499; SD spans 0.40468365–0.41125127; lag-1 ACF spans -0.35237934 to -0.34391908. Lag autocorrelation falls from -0.34581 at lag 1 to -0.00063 at lag 9, with small residual oscillations.
+
+Interpretation: there is no obvious sharp, persistent boundary at the tested 20-block resolution. There is a gradual finite-height trend in SD and GUE distance. This is exploratory and is not yet a unique quantitative prediction derived from Ω.
+
+### Ω operational test candidate
+
+A candidate horizon test was recorded: unfold with u_n=theta(gamma_n)/pi; monitor window features (mean gap, SD, lag-1 ACF, GUE distance); define a candidate horizon as a persistent change point in at least two non-mean features that survives a dependence-preserving moving-block null and repeats on held-out data. The present data do not show a sharp break at the tested resolution. The candidate is not a theorem or a completed confirmatory test; explicit Ω operators must first derive a directional quantitative prediction.
+
+### Artifacts
+
+- 03_EXPERIMENTS/Omega-RH-01/RH-76_LMFDB_MULTISCALE_AUDIT.md
+- 03_EXPERIMENTS/Omega-RH-01/RH-76_LMFDB_MULTISCALE_AUDIT.json
+- 03_EXPERIMENTS/Omega-RH-01/tools/rh76_multiscale_lmfdb_audit.py
+
+Status: six-shard ingestion PASS; manifest 6/6 PASS; continuous 9,253,010-ordinate prefix PASS; final-shard trailing bytes quarantined; full Odlyzko overlap PASS; RH-71 extended to T≈4.646m; multiscale diagnostics computed; sharp Ω horizon transition NOT OBSERVED at tested resolution; new Ω law NOT ESTABLISHED; RH proof NOT CLAIMED.
