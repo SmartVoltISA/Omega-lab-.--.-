@@ -446,3 +446,51 @@ RH PROOF: NOT CLAIMED
 ### Next operation
 
 Check finite-T remainder terms and endpoint conventions, reproduce with an independent implementation/dataset, and determine whether Ω contributes any new representation or prediction beyond Landau's formula.
+
+
+## 2026-12-27 — RH-71: finite-T Landau remainder audit
+
+### Method
+
+Using the same 2,001,052-ordinate `zeros6.gz` artifact, evaluated all ordinates up to eight actual cutoffs, and all integer frequencies n=2,...,100.
+
+For each n and cutoff T:
+`S_n(T)=sqrt(n) * sum_{gamma_j<=T} exp(i*gamma_j*log(n))`
+and
+`M_n(T)=-(T/(2*pi))*Lambda(n)`.
+
+The ordinate-only computation assumes `rho=1/2+i*gamma`; it is therefore RH-conditioned and cannot detect off-line zeros.
+
+### Finite-T result
+
+Across 35 prime powers in n=2,...,100, mean relative remainder decreased from 6.3156% at T≈1,000 to 0.00619% at T=1,132,490.659. At the final cutoff the median was 0.00420% and maximum 0.03865% (n=64).
+
+Across 64 non-prime-powers, the mean absolute sum magnitude at the final cutoff was 48.1061 and the maximum was 179.9356 (n=100). Across tested cutoffs the mean remained roughly 44–49, rather than scaling linearly with T. This is compatible with the fixed-n O(log T) remainder scale, but does not prove it.
+
+The prime-power remainder is oscillatory, not monotone. The finite sample supports consistency with Landau's asymptotic pattern, not a new theorem.
+
+### Independent implementation
+
+A second C++17 implementation used long-double trigonometric evaluation and accumulation for selected n={2,3,4,5,6,7,10,30,64,100}. It consumed all 2,001,052 ordinates and reproduced the NumPy results to high relative precision (largest component discrepancy about 0.0032 at n=64, whose sum magnitude is about 124,895).
+
+This is an independent numerical implementation on the same dataset, not independent data replication.
+
+### Artifacts
+
+- `03_EXPERIMENTS/Omega-RH-01/RH-71_FINITE_T_LANDAU_REMAINDER_AUDIT.md`
+- `03_EXPERIMENTS/Omega-RH-01/tools/landau_finite_t_audit.py`
+- `03_EXPERIMENTS/Omega-RH-01/tools/landau_independent_check.cpp`
+
+### Status
+
+FINITE-T TREND: COMPUTED  
+PRIME-POWER MAIN TERM: NUMERICALLY CONSISTENT  
+NON-PRIME-POWER GROWTH: NO LINEAR-IN-T GROWTH OBSERVED IN TESTED RANGE  
+INDEPENDENT IMPLEMENTATION: PASS FOR SELECTED SUMS  
+INDEPENDENT DATASET REPLICATION: NOT RUN  
+RH PROOF: NOT CLAIMED  
+NEW Ω-SPECIFIC LAW: NOT ESTABLISHED
+
+### Next operation
+
+Obtain an independent zero-ordinate dataset/segment and repeat the preregistered n-range and cutoff analysis. Resolve the precise finite-T endpoint convention before making any sharper remainder statement.
