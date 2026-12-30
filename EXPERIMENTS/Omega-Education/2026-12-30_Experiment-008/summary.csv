@@ -1,0 +1,6 @@
+condition,n_runs,mean_source_balanced_accuracy,mean_target_structure_quality,mean_target_audit_balanced_accuracy,mean_transfer_accuracy_all,no_audit_accept_rate,no_audit_coverage,no_audit_selective_accuracy,audited_accept_rate,audited_coverage,audited_selective_accuracy
+shared,100,0.973415,0.908992,0.974825,0.983750,1.00,0.80667,0.989820,1.00,0.80667,0.989820
+changed_low,100,0.973806,0.910447,0.620326,0.388030,1.00,0.80657,0.481047,0.14,0.11226,0.476113
+changed_high,100,0.976170,0.905105,0.858862,0.826310,1.00,0.80804,0.785049,0.89,0.71957,0.784817
+random_source,100,0.501100,0.910565,0.727834,0.642650,0.00,0.00000,,0.00,0.00000,
+nonbimodal_target,100,0.974357,0.641200,0.494986,0.690770,0.00,0.00000,,0.00,0.00000,
