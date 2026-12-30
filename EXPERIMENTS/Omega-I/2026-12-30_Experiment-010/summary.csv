@@ -1,0 +1,5 @@
+policy,correct_action,false_confident,wrong_answer,stale_answer,abstention
+similarity_only,0.1967,0.4000,0.4033,0.1382,0.0000
+timestamp,0.1976,0.4000,0.4024,0.1602,0.0000
+structured_status,0.8279,0.1402,0.0222,0.0000,0.2695
+structured_abstain,0.8980,0.0662,0.0208,0.0000,0.3488
