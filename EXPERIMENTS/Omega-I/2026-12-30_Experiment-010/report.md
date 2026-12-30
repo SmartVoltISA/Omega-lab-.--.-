@@ -15,7 +15,7 @@ Compared policies:
 4. Structured + abstention: same, with entity similarity threshold 0.45.
 
 ## Overall results
-| Policy | Correct action | False confident answer | Wrong answer (answerable queries) | Stale answer |
+| Policy | Correct action | False confident answer | Wrong answer (all trials) | Stale answer |
 |---|---:|---:|---:|---:|
 | Similarity only | 19.67% | 40.00% | 40.33% | 13.82% |
 | Timestamp | 19.76% | 40.00% | 40.24% | 16.02% |
@@ -27,7 +27,7 @@ False confident answer means returning a record for a query whose correct action
 Agent-level bootstrap 95% intervals:
 - Structured + abstention correct action: 89.23–90.36%.
 - False confident answer: 6.23–7.04%.
-- Wrong answer on answerable queries: 1.79–2.36%.
+- Wrong answer on all trials: 1.79–2.36% (equivalent to 2.98–3.93% of answerable queries).
 - Similarity-only correct action: 19.01–20.34%.
 
 ## Structured + abstention by query class
