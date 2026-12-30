@@ -1,0 +1,5 @@
+policy,queries,current_accuracy,wrong_fact_rate,stale_same_fact_rate,mean_margin
+static,9600,0.2964,0.0545,0.6492,0.0463
+timestamp,9600,0.4696,0.0564,0.4741,0.0500
+contradiction,9600,0.9092,0.0893,0.0016,0.1608
+adaptive,9600,0.9036,0.0883,0.0080,0.1395
