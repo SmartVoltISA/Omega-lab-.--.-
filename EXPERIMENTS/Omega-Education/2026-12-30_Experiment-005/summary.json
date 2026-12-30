@@ -1,0 +1,12 @@
+{
+  "signal_noise_0.00":{"n_trials":300,"transfer_mean":1.0,"target_only_mean":1.0,"majority_mean":0.7448583333333334},
+  "signal_noise_0.05":{"n_trials":300,"transfer_mean":1.0,"target_only_mean":0.9931666666666669,"majority_mean":0.7307083333333333},
+  "signal_noise_0.10":{"n_trials":300,"transfer_mean":1.0,"target_only_mean":0.9769916666666667,"majority_mean":0.72365},
+  "graph_noise_0.00":{"n_trials":300,"transfer_mean":1.0,"target_only_mean":1.0,"majority_mean":0.7556416666666668},
+  "graph_noise_0.05":{"n_trials":300,"transfer_mean":1.0,"target_only_mean":0.9906333333333331,"majority_mean":0.7549916666666667},
+  "graph_noise_0.10":{"n_trials":300,"transfer_mean":1.0,"target_only_mean":0.9750250000000001,"majority_mean":0.72945},
+  "changed_rule_controls":{
+    "signal_changed_rule":{"n_trials":300,"transfer_mean":0.38945,"target_only_mean":0.9386166666666668,"majority_mean":0.8131083333333333},
+    "graph_changed_rule":{"n_trials":300,"transfer_mean":0.8186,"target_only_mean":0.9235083333333334,"majority_mean":0.9767416666666668}
+  }
+}
