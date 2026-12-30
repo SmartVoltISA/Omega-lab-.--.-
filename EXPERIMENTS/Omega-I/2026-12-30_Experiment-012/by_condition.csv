@@ -1,0 +1,7 @@
+condition,n,gated_coverage,gated_decision_accuracy
+clean,6000,1.000000,1.000000
+missing,6000,1.000000,1.000000
+damage,6000,0.003833,0.999667
+false_source,6000,0.000000,1.000000
+conflict,6000,0.000000,1.000000
+update,6000,1.000000,1.000000
