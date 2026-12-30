@@ -1,0 +1,3 @@
+architecture,n,mean_structural_effect,sd,finite_share
+Dense-tanh,120,0.853454,0.125937,1.0
+Sparse-threshold,120,2.835688,0.505222,1.0
