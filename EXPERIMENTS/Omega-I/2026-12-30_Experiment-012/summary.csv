@@ -1,0 +1,4 @@
+policy,decision_accuracy,answer_coverage,wrong_identity_answer_rate
+single_channel,0.538361,1.000000,0.128306
+fused_always,0.570417,1.000000,0.377889
+gated,0.999944,0.500639,0.000056
