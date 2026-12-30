@@ -103,8 +103,38 @@ def memory_test():
             rows.append({"memory_count":size,"noise":noise,"accuracy":correct/500})
     return pd.DataFrame(rows)
 
+
+def memory_window_comparison():
+    r = np.random.default_rng(20261230)
+    dim, n_items, n_classes, window = 64, 600, 12, 100
+    prototypes = r.normal(size=(n_classes,dim))
+    prototypes /= np.linalg.norm(prototypes,axis=1,keepdims=True)
+    M = []
+    for i in range(n_items):
+        v = prototypes[i % n_classes] + .55*r.normal(size=dim)
+        M.append(v/np.linalg.norm(v))
+    M = np.asarray(M)
+    rows = []
+    for size in [100,200,400,600]:
+        full = M[:size]
+        recent = M[max(0,size-window):size]
+        for noise in [.15,.30,.45]:
+            full_ok = recent_ok = 0
+            for _ in range(1500):
+                local = int(r.integers(0,len(recent)))
+                target = size-len(recent)+local
+                q = M[target] + noise*r.normal(size=dim)
+                q /= np.linalg.norm(q)
+                full_ok += int(np.argmax(full @ q) == target)
+                recent_ok += int(np.argmax(recent @ q) == local)
+            rows.append({"archive_size":size,"noise":noise,
+                         "full_archive_accuracy":full_ok/1500,
+                         "recent_window_accuracy":recent_ok/1500})
+    return pd.DataFrame(rows)
+
 if __name__ == "__main__":
     a = architecture_test()
     print(a.groupby("architecture").effect.agg(["count","mean","std"]))
     print("finite share:", a.finite.mean())
     print(memory_test().pivot(index="memory_count",columns="noise",values="accuracy"))
+    print(memory_window_comparison().to_string(index=False))
