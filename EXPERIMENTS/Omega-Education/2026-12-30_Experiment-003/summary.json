@@ -1,0 +1,31 @@
+{
+  "n_runs": 40,
+  "mean_accuracy": {
+    "omega_synthesis": 0.8081730769230769,
+    "knn": 0.7620192307692307,
+    "majority": 0.6754807692307693
+  },
+  "std": {
+    "omega_synthesis": 0.16494066256260403,
+    "knn": 0.14415267445251606,
+    "majority": 0.1822408259185278
+  },
+  "paired_bootstrap_95_percentage_points": {
+    "omega_minus_knn": [
+      -2.12,
+      10.77
+    ],
+    "omega_minus_majority": [
+      5.91,
+      20.87
+    ]
+  },
+  "null_control": {
+    "n_runs": 40,
+    "omega_synthesis": 0.4918269230769231,
+    "knn": 0.4951923076923077,
+    "majority": 0.5038461538461538
+  },
+  "mean_training_errors": 0.025,
+  "candidate_count": 16875
+}
