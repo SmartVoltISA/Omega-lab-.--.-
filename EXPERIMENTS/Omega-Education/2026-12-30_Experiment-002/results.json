@@ -1,0 +1,54 @@
+{
+  "experiment": "Omega-Education-002",
+  "date": "2026-12-30",
+  "trials_per_condition": 2000,
+  "candidate_functions": 526,
+  "max_binary_ops": 2,
+  "mean_held_out_accuracy": {
+    "structured_train4_noise0": {
+      "omega": 0.6607,
+      "majority": 0.6361,
+      "knn": 0.7004
+    },
+    "structured_train8_noise0": {
+      "omega": 0.8484,
+      "majority": 0.6437,
+      "knn": 0.7522
+    },
+    "structured_train12_noise0": {
+      "omega": 0.9673,
+      "majority": 0.6338,
+      "knn": 0.8046
+    },
+    "structured_train4_noise10": {
+      "omega": 0.6122,
+      "majority": 0.6172,
+      "knn": 0.6627
+    },
+    "structured_train8_noise10": {
+      "omega": 0.7196,
+      "majority": 0.6337,
+      "knn": 0.7018
+    },
+    "structured_train12_noise10": {
+      "omega": 0.7947,
+      "majority": 0.6455,
+      "knn": 0.7502
+    },
+    "random_control_train4": {
+      "omega": 0.4962,
+      "majority": 0.498,
+      "knn": 0.4974
+    },
+    "random_control_train8": {
+      "omega": 0.5048,
+      "majority": 0.5001,
+      "knn": 0.5007
+    },
+    "random_control_train12": {
+      "omega": 0.4993,
+      "majority": 0.4956,
+      "knn": 0.4915
+    }
+  }
+}
