@@ -1,0 +1,5 @@
+unknown_type,false_answer_rate,mean_score
+far,0.028889,0.306388
+medium,0.118333,0.350493
+near,0.308718,0.401806
+very_near,0.588205,0.460360
