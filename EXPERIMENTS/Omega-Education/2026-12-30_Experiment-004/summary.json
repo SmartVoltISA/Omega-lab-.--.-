@@ -1,0 +1,133 @@
+{
+  "experiment": "Ω-Education / Ω-AI Experiment 004",
+  "date": "2026-12-30",
+  "design": {
+    "domain_A": "ordered 8-bit binary vectors",
+    "domain_B": "unordered token sets; token identities permuted independently per trial",
+    "tasks": [
+      "threshold",
+      "parity",
+      "band",
+      "exact-count",
+      "edge-count"
+    ],
+    "training_fraction": 0.25,
+    "noise_conditions": [
+      0,
+      0.1
+    ],
+    "seeds_per_task_per_condition": 300,
+    "negative_control": "random labels, 300 seeds per noise condition",
+    "comparators": [
+      "3-nearest-neighbour with Jaccard distance",
+      "training-label majority"
+    ],
+    "omega_candidate_family": "count thresholds, upper/lower thresholds, exact counts, parity, contiguous count bands"
+  },
+  "structured_overall": {
+    "0.0": {
+      "omega": 0.9889409722222222,
+      "knn": 0.6645486111111111,
+      "majority": 0.7300555555555553
+    },
+    "0.1": {
+      "omega": 0.987079861111111,
+      "knn": 0.6311805555555555,
+      "majority": 0.7309965277777777
+    }
+  },
+  "structured_by_task": {
+    "threshold|noise=0.0": {
+      "omega": 0.9932291666666667,
+      "knn": 0.6941840277777778,
+      "majority": 0.6340625
+    },
+    "threshold|noise=0.1": {
+      "omega": 0.9904166666666666,
+      "knn": 0.6824479166666667,
+      "majority": 0.6340625
+    },
+    "parity|noise=0.0": {
+      "omega": 1,
+      "knn": 0.37456597222222227,
+      "majority": 0.48630208333333336
+    },
+    "parity|noise=0.1": {
+      "omega": 0.9990972222222223,
+      "knn": 0.40043402777777776,
+      "majority": 0.4901041666666667
+    },
+    "band|noise=0.0": {
+      "omega": 0.9946354166666667,
+      "knn": 0.8166666666666667,
+      "majority": 0.8200868055555556
+    },
+    "band|noise=0.1": {
+      "omega": 0.991111111111111,
+      "knn": 0.7914930555555555,
+      "majority": 0.8201041666666665
+    },
+    "exact|noise=0.0": {
+      "omega": 1,
+      "knn": 0.5855902777777777,
+      "majority": 0.7804861111111111
+    },
+    "exact|noise=0.1": {
+      "omega": 0.9990277777777777,
+      "knn": 0.5421354166666666,
+      "majority": 0.7810590277777778
+    },
+    "edge|noise=0.0": {
+      "omega": 0.9568402777777779,
+      "knn": 0.851736111111111,
+      "majority": 0.9293402777777777
+    },
+    "edge|noise=0.1": {
+      "omega": 0.9557465277777777,
+      "knn": 0.7393923611111111,
+      "majority": 0.9296527777777777
+    }
+  },
+  "random_control": {
+    "0.0": {
+      "omega": 0.5016319444444445,
+      "knn": 0.5016319444444445,
+      "majority": 0.5026388888888889
+    },
+    "0.1": {
+      "omega": 0.5015798611111111,
+      "knn": 0.49755208333333334,
+      "majority": 0.5003125
+    }
+  },
+  "paired_seed_differences": {
+    "0.0": {
+      "omega_minus_knn_mean": 0.324392361111111,
+      "omega_minus_knn_ci95": [
+        0.3226458333333333,
+        0.3261078125
+      ],
+      "omega_minus_majority_mean": 0.25888541666666665,
+      "omega_minus_majority_ci95": [
+        0.25802421875,
+        0.25978125
+      ]
+    },
+    "0.1": {
+      "omega_minus_knn_mean": 0.3558993055555555,
+      "omega_minus_knn_ci95": [
+        0.35339913194444444,
+        0.35830902777777773
+      ],
+      "omega_minus_majority_mean": 0.2560833333333333,
+      "omega_minus_majority_ci95": [
+        0.25485755208333327,
+        0.2573020833333333
+      ]
+    }
+  },
+  "trials_structured": 3000,
+  "trials_random_control": 600,
+  "total_trials": 3600,
+  "interpretation": "Tests transfer of a count-based mechanism from ordered vectors to unordered sets. The Ω learner is explicitly given a candidate family of count rules; this is not unrestricted discovery of arbitrary mechanisms."
+}
